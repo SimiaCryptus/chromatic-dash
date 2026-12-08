@@ -6,6 +6,7 @@ import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js';
 import { GameState } from './game/state.js';
 import { LEVELS } from './game/levels.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 
 const canvas = document.getElementById('game-canvas');
 const tartletPlayer = document.getElementById('soundtrack-player');
@@ -37,9 +38,39 @@ const audioDrawer = document.getElementById('audio-drawer');
 const themeMenu = document.getElementById('theme-list');
 const lockThemeToggle = document.getElementById('toggle-lock-theme');
 
+// Linkable URL settings (preserves unrelated params like ?theme= and ?mute=)
+const urlSettings = createUrlSettings({
+  schema: {
+    level: {
+      default: 1,
+      parse: parsers.int(1, LEVELS.length, 1),
+      serialize: (v) => String(v),
+    },
+    practice: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+    lockTheme: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+  },
+});
+
+function syncMuteButton(prefs) {
+  const muted = Boolean(prefs?.muted);
+  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+  muteBtn.setAttribute('aria-pressed', String(muted));
+}
+
+let booted = false;
+
 // Initialize core systems
 const colorGraph = new ChromaticGraph();
-const audio = new AudioManager(tartletPlayer);
+const audio = new AudioManager(tartletPlayer, { onPrefsChange: syncMuteButton });
+syncMuteButton(audio.audioSync.get());
 const renderer = new GameRenderer(canvas);
 
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -104,7 +135,9 @@ function buildThemePicker() {
 buildThemePicker();
 
 lockThemeToggle.addEventListener('change', (e) => {
-  colorGraph.setLocked(e.target.checked);
+  const locked = e.target.checked;
+  colorGraph.setLocked(locked);
+  urlSettings.write({ lockTheme: locked });
 });
 
 // Build 6-level selector chips
@@ -132,6 +165,13 @@ function syncOverlay(state = game) {
 
   practiceBtn.textContent = state.practiceMode ? 'Practice: On' : 'Practice: Off';
   practiceBtn.setAttribute('aria-pressed', String(state.practiceMode));
+  if (booted) {
+    urlSettings.write({
+      level: state.levelId,
+      practice: state.practiceMode,
+      lockTheme: lockThemeToggle.checked,
+    });
+  }
 
   if (phase === 'playing' || phase === 'dying') {
     overlay.hidden = true;
@@ -212,12 +252,10 @@ pauseBtn.addEventListener('click', () => {
 });
 
 muteBtn.addEventListener('click', async () => {
-  if (!audio.unlocked) {
+  const muted = audio.toggleMute();
+  if (!muted && !audio.unlocked) {
     await audio.unlockAndStartMusic();
   }
-  const muted = audio.toggleMute();
-  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
-  muteBtn.setAttribute('aria-pressed', String(muted));
 });
 
 audioDrawerBtn.addEventListener('click', () => {
@@ -278,8 +316,9 @@ window.addEventListener('keydown', async (e) => {
     game.removeCheckpoint();
   } else if (e.key === 'm' || e.key === 'M') {
     const muted = audio.toggleMute();
-    muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
-    muteBtn.setAttribute('aria-pressed', String(muted));
+    if (!muted && !audio.unlocked) {
+      await audio.unlockAndStartMusic();
+    }
   }
 });
 
@@ -324,8 +363,37 @@ const loop = new GameLoop({
   },
 });
 
+const initialSettings = urlSettings.read();
+lockThemeToggle.checked = initialSettings.lockTheme;
+colorGraph.setLocked(initialSettings.lockTheme);
+if (initialSettings.practice) {
+  game.setPracticeMode(true);
+}
+if (initialSettings.level !== 1) {
+  game.loadLevel(initialSettings.level, 'title');
+}
+booted = true;
+
+urlSettings.onNavigate((next) => {
+  lockThemeToggle.checked = next.lockTheme;
+  colorGraph.setLocked(next.lockTheme);
+  if (game.practiceMode !== next.practice) {
+    game.setPracticeMode(next.practice);
+  }
+  if (game.levelId !== next.level) {
+    game.loadLevel(next.level, 'title');
+  }
+});
+
 syncOverlay(game);
 loop.start();
 
 // Expose state for automated Playwright testing and inspection
-window.__chromaticDash = { game, colorGraph, audio, themeSync };
+window.__chromaticDash = {
+  game,
+  colorGraph,
+  audio,
+  audioSync: audio.audioSync,
+  themeSync,
+  urlSettings,
+};
