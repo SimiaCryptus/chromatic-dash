@@ -406,7 +406,7 @@ export const LEVELS = [
     title: 'Stereo Prism',
     difficulty: 'Easy',
     subtitle: 'Master Cube timing, yellow jump pads, mid-air orbs, and your first Ship glide.',
-    biome: ['synthwave', 'blueprint', 'solstice'],
+    biome: ['synthwave', 'hydroZone', 'solstice'],
     build: buildLevel1,
   },
   {
@@ -414,7 +414,7 @@ export const LEVELS = [
     title: 'Chromatic Pulse',
     difficulty: 'Normal',
     subtitle: 'Accelerate through Fast portals, weave past sawblades, and flip gravity.',
-    biome: ['blueprint', 'solstice', 'forest'],
+    biome: ['hydroZone', 'solstice', 'jungleBiome'],
     build: buildLevel2,
   },
   {
@@ -422,7 +422,7 @@ export const LEVELS = [
     title: 'Gravity Flux',
     difficulty: 'Hard',
     subtitle: 'Enter Ball mode to snap between floor and ceiling on every beat.',
-    biome: ['forest', 'amberCrt', 'solstice'],
+    biome: ['jungleBiome', 'amberCrt', 'solstice'],
     build: buildLevel3,
   },
   {
@@ -438,7 +438,7 @@ export const LEVELS = [
     title: 'Polychrome Core',
     difficulty: 'Insane',
     subtitle: 'All four vehicle modes fused into a non-stop chromatic gauntlet.',
-    biome: ['rosewood', 'synthwave', 'blueprint'],
+    biome: ['rosewood', 'synthwave', 'hydroZone'],
     build: buildLevel5,
   },
   {
@@ -446,7 +446,7 @@ export const LEVELS = [
     title: 'Spectrum Finale',
     difficulty: 'Demon',
     subtitle: 'Full Hyper velocity with inverted Ship flight, Wave slaloms, and Ball flips.',
-    biome: ['highContrast', 'synthwave', 'blueprint'],
+    biome: ['hardcoreMode', 'synthwave', 'hydroZone'],
     build: buildLevel6,
   },
 ];

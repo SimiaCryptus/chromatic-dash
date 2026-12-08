@@ -49,21 +49,21 @@ test.describe('Chromatic Dash E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('Spectrum theme picker lists all 9 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
+  test('Spectrum theme picker lists all 11 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
     await page.locator('.theme-dropdown summary').click();
     const options = page.locator('#theme-list .theme-option');
-    await expect(options).toHaveCount(9);
+    await expect(options).toHaveCount(11);
 
     await page.locator('#toggle-lock-theme').check();
-    await page.locator('.theme-option[data-theme-id="terracotta"]').click();
+    await page.locator('.theme-option[data-theme-id="questLog"]').click();
 
     const statusLabel = await page.evaluate(() =>
       window.__chromaticDash.colorGraph.getStatusLabel()
     );
-    expect(statusLabel).toContain('Terracotta');
+    expect(statusLabel).toContain('Quest Log');
     expect(statusLabel).toContain('Locked');
 
     await page.locator('#toggle-lock-theme').uncheck();

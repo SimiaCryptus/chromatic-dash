@@ -24,6 +24,8 @@ const TOKEN_KEYS = [
   'textMuted',
   'border',
   'brand',
+  'brandHover',
+  'onAccent',
   'link',
   'accent',
   'player',
@@ -36,15 +38,16 @@ const TOKEN_KEYS = [
   'block6',
   'pad',
   'portal',
+  'warning',
   'danger',
   'success',
 ];
 
 const CROSS_POLARITY_EDGES = [
-  ['blueprint', 'matcha'],
-  ['amberCrt', 'terracotta'],
-  ['rosewood', 'terracotta'],
-  ['forest', 'matcha'],
+  ['hydroZone', 'powerUp'],
+  ['amberCrt', 'questLog'],
+  ['rosewood', 'questLog'],
+  ['jungleBiome', 'powerUp'],
 ];
 
 function oklabToLin(c) {
