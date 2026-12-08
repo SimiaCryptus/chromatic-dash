@@ -1,0 +1,12 @@
+{
+    "id": "chromatic-dash",
+    "title": "Chromatic Dash",
+    "category": "game",
+    "href": "index.html",
+    "readme": "README.md",
+    "order": 16,
+    "section": "games",
+    "icon": "CD",
+    "launchLabel": "Play Chromatic Dash",
+    "pitch": "A rhythm-action Geometry Dash clone powered by ThemeCAD's live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints."
+}

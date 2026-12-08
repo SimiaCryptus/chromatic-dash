@@ -1,0 +1,167 @@
+// Chromatic Dash — Cyber-Rave / Electro-Acid Soundtrack (E phrygian, 144 BPM)
+setcpm(144 / 4);
+
+// --- Global soundtrack parameters ---
+const filterHz = param('cutoff', 1400, 400, 4800);
+const spaceAmt = param('space', 0.24, 0.05, 0.72);
+const energyLvl = param('energy', 0.48, 0.15, 0.95);
+const tensionLvl = param('tension', 0.22, 0.1, 0.88);
+
+// --- Foreground runner lead parameters (altitude, speed, gravity & vehicle mode) ---
+const leadDegree = param('leadDegree', 0, -2, 7);
+const leadLpf = param('leadLpf', 2400, 500, 6200);
+const leadLpq = param('leadLpq', 2.2, 0.5, 11);
+const leadRoom = param('leadRoom', 0.24, 0.05, 0.8);
+const leadPly = param('leadPly', 1, 1, 2);
+const leadUnison = param('leadUnison', 1, 1, 3);
+const leadDetune = param('leadDetune', 0, 0, 32);
+const leadDelay = param('leadDelay', 0.16, 0, 0.75);
+const leadDelayTime = param('leadDelayTime', 0.1875, 0.08, 0.45);
+const leadDelayFb = param('leadDelayFb', 0.22, 0, 0.7);
+const leadFm = param('leadFm', 0.9, 0, 4.2);
+const leadVib = param('leadVib', 0, 0, 10);
+const leadVibDepth = param('leadVibDepth', 0, 0, 1.0);
+const leadShape = param('leadShape', 0, 0, 0.7);
+const leadFshift = param('leadFshift', 0, -260, 260);
+
+// Vehicle-mode crossfade weights:
+// V0 = Cube (Razor 8-Bit Pulse), V1 = Ship (Soaring Trance Saw), V2 = Ball (Acid FM Pluck), V3 = Wave (Wavefolder Saw)
+const leadV0 = param('leadV0', 0.34, 0, 0.62);
+const leadV1 = param('leadV1', 0, 0, 0.62);
+const leadV2 = param('leadV2', 0, 0, 0.62);
+const leadV3 = param('leadV3', 0, 0, 0.62);
+
+// High-speed / Wave harmonic echo layer gain
+const hyperGain = param('hyperGain', 0, 0, 0.42);
+
+// --- Backing bed (orbit 0): High-octane cyber-rave break/electro ---
+drums: stack(
+  s('bd ~ [~ bd] ~ bd ~ ~ [bd ~]').curve('hard').drive(5).gain(0.58),
+  s('~ [sd,cp] ~ [sd,cp]').room(0.22).gain(0.46),
+  s('[~ oh]*4').hpf(6500).gain(0.24),
+  s('hh*16').hpf(8500).gain('[.18 .07]*8')
+)
+  .orbit(0)
+  .every(4, (p) => p.within(0.75, 1, (x) => x.ply(2)));
+
+// Fierce 303-style Phrygian acid bassline (E - F - G - E - D - F)
+bass: note('<[e1 e1 f1 e1 g1 e1 f1 d1] [e1 e2 f1 e1 a1 g1 f1 e1]>')
+  .s('sawtooth')
+  .curve('tanh')
+  .drive(8)
+  .orbit(0)
+  .lpf(filterHz)
+  .lpq(5.2)
+  .lpenv(2.4)
+  .lpdecay(0.085)
+  .attack(0.004)
+  .decay(0.12)
+  .sustain(0.22)
+  .release(0.06)
+  .gain(0.38);
+
+// Syncopated rave supersaw stabs in E phrygian
+chords: note('<[e3,b3,e4] [f3,c4,f4] [g3,d4,g4] [d3,a3,d4]>')
+  .struct('~ x ~ ~ x ~ x ~')
+  .s('sawtooth')
+  .unison(3)
+  .detune(22)
+  .orbit(0)
+  .lpf(2400)
+  .attack(0.006)
+  .decay(0.18)
+  .sustain(0.05)
+  .release(0.16)
+  .room(spaceAmt)
+  .gain(0.2);
+
+// Urgent Phrygian boss-siren pulse rising with speed & danger
+tension: n('<0 1 4 1 7 6 4 1>*2')
+  .scale('E4:phrygian')
+  .s('square')
+  .pw(0.26)
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.004)
+  .decay(0.09)
+  .sustain(0.05)
+  .release(0.09)
+  .gain(tensionLvl)
+  .velocity(0.45);
+
+// --- Foreground Runner Lead (orbit 1) ---
+// E-phrygian arpeggiated rave motif whose timbre switches with Cube / Ship / Ball / Wave
+const leadMotif = n('0 1 4 7 6 4 1 3')
+  .iter(4)
+  .add(leadDegree)
+  .scale('E4:phrygian')
+  .ply(leadPly);
+
+const leadFx = (x) =>
+  x
+    .orbit(1)
+    .unison(leadUnison)
+    .detune(leadDetune)
+    .lpf(leadLpf)
+    .lpq(leadLpq)
+    .room(leadRoom)
+    .delay(leadDelay)
+    .delaytime(leadDelayTime)
+    .delayfeedback(leadDelayFb)
+    .vib(leadVib)
+    .vibdepth(leadVibDepth)
+    .shape(leadShape)
+    .fshift(leadFshift)
+    .attack(0.003)
+    .decay(0.11)
+    .sustain(0.12)
+    .release(0.1);
+
+lead: stack(
+  // V0: Cube — razor 8-bit pulse
+  leadMotif.s('square').pw(0.18).lpenv(2.2).lpattack(0.003).lpdecay(0.09).leadFx().gain(leadV0),
+  // V1: Ship — soaring gliding trance saw
+  leadMotif.s('sawtooth').timbre('bright').mono(1).glide(0.035).leadFx().gain(leadV1),
+  // V2: Ball — bouncy FM acid pluck
+  leadMotif.s('sine').fm(leadFm).fmh(2).peak(6).peakfreq(1250).peakq(2.6).leadFx().gain(leadV2),
+  // V3: Wave — screaming wavefolder synth
+  leadMotif.s('sawtooth').curve('fold').drive(10).peak(4).peakfreq(1800).leadFx().gain(leadV3)
+);
+
+// --- Hyper-Speed / Wave Echo Layer (orbit 2) ---
+hyper: n('<[0 4 7 8] [7 4 1 0]>')
+  .iter(4)
+  .add(leadDegree)
+  .scale('E4:phrygian')
+  .off(1 / 8, (x) => x.add(7).pan(0.82))
+  .s('square')
+  .pw(0.24)
+  .orbit(2)
+  .lpf(leadLpf)
+  .pan(0.18)
+  .delay(0.5)
+  .delaytime(leadDelayTime)
+  .delayfeedback(0.46)
+  .room(0.35)
+  .attack(0.003)
+  .decay(0.1)
+  .sustain(0.05)
+  .release(0.11)
+  .gain(hyperGain);
+
+// Crisp high hi-tech FM plucks synced to progress & speed
+sparkle: n('<0 ~ 1 ~ 4 ~ 7 ~>')
+  .scale('E5:phrygian')
+  .s('sine')
+  .fm(1.8)
+  .fmh(3.5)
+  .orbit(0)
+  .lpf(filterHz)
+  .pan(sine.range(0.2, 0.8).slow(3))
+  .attack(0.003)
+  .decay(0.09)
+  .sustain(0)
+  .release(0.1)
+  .gain(energyLvl)
+  .velocity(0.32);
