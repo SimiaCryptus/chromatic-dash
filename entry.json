@@ -5,6 +5,15 @@
     "href": "index.html",
     "readme": "README.md",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
+        "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
+        "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
+        "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
+        "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
+        "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png"
+    ],
+    "display": "catalog-display.js",
     "order": 16,
     "section": "games",
     "icon": "CD",
