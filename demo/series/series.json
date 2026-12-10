@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-10T17:50:46.038Z",
+  "generatedAt": "2026-12-10T21:00:23.289Z",
   "episodes": [
     {
       "slug": "01-core-rhythm-platforming",
       "title": "Episode 1 — One-Button Rhythm Platforming",
-      "hasVideo": false,
-      "hasSrt": false,
-      "hasVtt": false,
+      "duration": "71.8s",
+      "durationSec": 71.84,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
       "hasReport": true,
       "hasManifest": true,
       "hasTimeline": true
@@ -16,9 +20,13 @@
     {
       "slug": "02-portals-and-vehicles",
       "title": "Episode 2 — Portals, Vehicles & Gravity Flips",
-      "hasVideo": false,
-      "hasSrt": false,
-      "hasVtt": false,
+      "duration": "78.4s",
+      "durationSec": 78.4,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
       "hasReport": true,
       "hasManifest": true,
       "hasTimeline": true
@@ -26,9 +34,13 @@
     {
       "slug": "03-practice-and-levels",
       "title": "Episode 3 — Practice Mode & Six Escalating Levels",
-      "hasVideo": false,
-      "hasSrt": false,
-      "hasVtt": false,
+      "duration": "75.2s",
+      "durationSec": 75.2,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
       "hasReport": true,
       "hasManifest": true,
       "hasTimeline": true
@@ -36,9 +48,9 @@
     {
       "slug": "04-themes-and-adaptive-audio",
       "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
-      "hasVideo": false,
-      "hasSrt": false,
-      "hasVtt": false,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
       "hasReport": true,
       "hasManifest": true,
       "hasTimeline": true
