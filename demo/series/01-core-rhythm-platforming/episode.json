@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-core-rhythm-platforming",
+  "title": "Episode 1 — One-Button Rhythm Platforming",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:52:16.787Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 71.84,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Core one-button Cube jumps, pads, attempts, and pause",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
+          "imageRelPath": "screenshots/01-01-title-screen.png",
+          "alt": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
+          "imageRelPath": "screenshots/02-02-cube-jumps.png",
+          "alt": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
+          "imageRelPath": "screenshots/03-03-jump-pad-boost.png",
+          "alt": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Instant respawn after a spike collision, incrementing the Attempt counter.",
+          "imageRelPath": "screenshots/04-04-crash-and-respawn.png",
+          "alt": "Instant respawn after a spike collision, incrementing the Attempt counter."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
+          "imageRelPath": "screenshots/05-05-pause-overlay.png",
+          "alt": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls."
+        }
+      ],
+      "durationMs": 70368
+    }
+  ]
+}

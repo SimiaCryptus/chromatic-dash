@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Press P or Escape at any time to pause your run, check your current percentage and active vehicle mode, or jump back to the level selector.",
+  "durationMs": 8480,
+  "createdAt": "2026-12-10T19:32:25.886Z"
+}

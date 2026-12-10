@@ -13,6 +13,7 @@ import { stepPhysics } from '../engine/physics.js';
 import { EffectsManager } from '../render/effects.js';
 
 const STORAGE_BEST_KEY = 'chromatic-dash-best-v1';
+const STORAGE_BEST_CLASSIC_KEY = 'chromatic-dash-best-classic-v1';
 
 export class GameState {
   constructor({ colorGraph, audio, onStateChange } = {}) {
@@ -34,8 +35,10 @@ export class GameState {
     this.coinsCollected = 0;
     this.totalCoins = 3;
     this.progress = 0; // 0..1
-    this.bestByLevel = this._loadBestMap();
+    this.bestByLevel = this._loadBestMap(STORAGE_BEST_KEY);
+    this.bestByLevelClassic = this._loadBestMap(STORAGE_BEST_CLASSIC_KEY);
 
+    this.classicMode = false;
     this.practiceMode = false;
     this.checkpoints = [];
     this._autoCheckpointTimer = 0;
@@ -53,25 +56,28 @@ export class GameState {
     this.loadLevel(1, 'title');
   }
 
-  _loadBestMap() {
+  _loadBestMap(storageKey = STORAGE_BEST_KEY) {
     try {
-      const raw = localStorage.getItem(STORAGE_BEST_KEY);
+      const raw = localStorage.getItem(storageKey);
       return raw ? JSON.parse(raw) : {};
     } catch {
       return {};
     }
   }
 
-  _saveBestMap() {
+  _saveBestMap(classic = this.classicMode) {
+    const key = classic ? STORAGE_BEST_CLASSIC_KEY : STORAGE_BEST_KEY;
+    const map = classic ? this.bestByLevelClassic : this.bestByLevel;
     try {
-      localStorage.setItem(STORAGE_BEST_KEY, JSON.stringify(this.bestByLevel));
+      localStorage.setItem(key, JSON.stringify(map));
     } catch {
       // Ignore storage quota errors
     }
   }
 
-  getBestPercent(levelId = this.levelId) {
-    return Math.round((this.bestByLevel[String(levelId)] || 0) * 100);
+  getBestPercent(levelId = this.levelId, classic = this.classicMode) {
+    const map = classic ? this.bestByLevelClassic : this.bestByLevel;
+    return Math.round((map[String(levelId)] || 0) * 100);
   }
 
   getProgressPercent() {
@@ -87,7 +93,7 @@ export class GameState {
   }
 
   loadLevel(levelId = 1, nextPhase = 'playing') {
-    const inst = instantiateLevel(levelId);
+    const inst = instantiateLevel(levelId, { classic: this.classicMode });
     this.levelId = inst.config.id;
     this.levelConfig = inst.config;
     this.objects = inst.objects;
@@ -160,6 +166,29 @@ export class GameState {
     }
     this.phase = 'playing';
     this.onStateChange(this);
+  }
+
+  setClassicMode(enabled, { nextPhase } = {}) {
+    const next = Boolean(enabled);
+    if (this.classicMode === next) return this.classicMode;
+    this.classicMode = next;
+    const targetPhase = nextPhase || (this.phase === 'title' ? 'title' : 'playing');
+    this.loadLevel(this.levelId, targetPhase);
+    return this.classicMode;
+  }
+
+  toggleClassicMode() {
+    return this.setClassicMode(!this.classicMode);
+  }
+
+  pause() {
+    if (this.phase === 'playing') {
+      this.phase = 'paused';
+      this.input.holding = false;
+      this.onStateChange(this);
+      return true;
+    }
+    return false;
   }
 
   togglePause() {
@@ -242,7 +271,9 @@ export class GameState {
     }
 
     // Active 'playing' tick
-    const events = stepPhysics(this.player, this.objects, this.input, dt);
+    const events = stepPhysics(this.player, this.objects, this.input, dt, {
+      classicMode: this.classicMode,
+    });
     this.input.justPressed = false;
 
     // Camera smoothly locks to player X
@@ -255,9 +286,10 @@ export class GameState {
 
     if (!this.practiceMode) {
       const key = String(this.levelId);
-      if (this.progress > (this.bestByLevel[key] || 0)) {
-        this.bestByLevel[key] = this.progress;
-        this._saveBestMap();
+      const bestMap = this.classicMode ? this.bestByLevelClassic : this.bestByLevel;
+      if (this.progress > (bestMap[key] || 0)) {
+        bestMap[key] = this.progress;
+        this._saveBestMap(this.classicMode);
       }
     }
 
@@ -328,8 +360,9 @@ export class GameState {
     if (this.player.x >= this.endX) {
       this.progress = 1;
       if (!this.practiceMode) {
-        this.bestByLevel[String(this.levelId)] = 1;
-        this._saveBestMap();
+        const bestMap = this.classicMode ? this.bestByLevelClassic : this.bestByLevel;
+        bestMap[String(this.levelId)] = 1;
+        this._saveBestMap(this.classicMode);
       }
       this.effects.spawnBurst(this.player.x + this.player.w * 0.5, this.player.y + this.player.h * 0.5, 'success', 28, 360);
       this.colorGraph?.triggerPrismShift();

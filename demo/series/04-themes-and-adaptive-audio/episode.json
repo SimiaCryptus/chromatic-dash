@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-adaptive-audio",
+  "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:45:58.893Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: ThemeCAD Spectrum picker, Lock Theme vs live drift, Tartlet Synth drawer, and Sound controls",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
+          "imageRelPath": "screenshots/01-01-theme-quest-log.png",
+          "alt": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
+          "imageRelPath": "screenshots/02-02-theme-jungle-biome.png",
+          "alt": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
+          "imageRelPath": "screenshots/03-03-live-chromatic-drift.png",
+          "alt": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
+          "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.png",
+          "alt": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
+          "imageRelPath": "screenshots/05-05-audio-controls.png",
+          "alt": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active."
+        }
+      ],
+      "durationMs": 18227
+    }
+  ]
+}

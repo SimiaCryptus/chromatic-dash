@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Pick any stage directly from the level selector, like Level Five, Polychrome Core, and click Practice in the top bar to drill tricky sections without restarting from zero percent.",
+  "durationMs": 10800,
+  "createdAt": "2026-12-10T19:35:18.520Z"
+}

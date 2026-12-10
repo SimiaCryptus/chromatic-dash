@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Click Synth to open the live Tartlet Adaptive Soundtrack drawer. As you shift between Cube, Ship, and Wave modes, the procedural synth crossfades lead timbres and opens its filters in real time.",
+  "durationMs": 12240,
+  "createdAt": "2026-12-10T19:37:10.634Z"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "You can mute or unmute the soundtrack and sound effects at any time using the Sound toggle in the top bar or by pressing M, synced across the entire site.",
+  "durationMs": 9760,
+  "createdAt": "2026-12-10T19:37:13.690Z"
+}

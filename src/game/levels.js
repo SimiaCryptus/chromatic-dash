@@ -451,14 +451,98 @@ export const LEVELS = [
   },
 ];
 
-export function instantiateLevel(levelId) {
+/**
+ * Transform any level's objects into Classic Single-Form Cube Runner geometry:
+ *  - Strips form-shift (Ship/Ball/Wave) and gravity-flip portals
+ *  - Removes ceiling-hanging blocks and inverted ceiling spikes
+ *  - Converts floating sawblades into rhythmic ground spikes
+ *  - Converts blue gravity-flip orbs into yellow jump orbs at reachable cube height
+ *  - Clamps stepped ground blocks to max 2 rows (100% cube-jumpable)
+ *  - Clamps high prism coins to reachable cube-jump arcs
+ */
+function adaptObjectsForClassic(objects) {
+  const classic = [];
+  for (const obj of objects) {
+    if (obj.kind === 'portal') {
+      if (obj.portalType === 'mode' || obj.portalType === 'gravity') {
+        continue;
+      }
+      classic.push({ ...obj });
+      continue;
+    }
+
+    if (obj.kind === 'block') {
+      if (obj.y <= CEILING_Y + 4) {
+        continue;
+      }
+      const maxH = TILE * 2;
+      if (obj.h > maxH) {
+        classic.push({
+          ...obj,
+          y: GROUND_Y - maxH,
+          h: maxH,
+        });
+      } else {
+        classic.push({ ...obj });
+      }
+      continue;
+    }
+
+    if (obj.kind === 'spike') {
+      if (obj.inverted) {
+        continue;
+      }
+      classic.push({ ...obj });
+      continue;
+    }
+
+    if (obj.kind === 'saw') {
+      const col = Math.round((obj.x - TILE * 0.5) / TILE);
+      classic.push({
+        kind: 'spike',
+        x: tileToX(col),
+        y: tileToY(0, TILE),
+        w: TILE,
+        h: TILE,
+        inverted: false,
+      });
+      continue;
+    }
+
+    if (obj.kind === 'orb') {
+      const minY = tileToY(2.6, TILE) + TILE * 0.5;
+      classic.push({
+        ...obj,
+        variant: obj.variant === 'blue' ? 'yellow' : obj.variant,
+        y: Math.max(obj.y, minY),
+      });
+      continue;
+    }
+
+    if (obj.kind === 'coin') {
+      const minY = tileToY(3.4, TILE) + TILE * 0.5;
+      classic.push({
+        ...obj,
+        y: Math.max(obj.y, minY),
+      });
+      continue;
+    }
+
+    classic.push({ ...obj });
+  }
+  return classic;
+}
+
+export function instantiateLevel(levelId, { classic = false } = {}) {
   const def = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
   const built = def.build();
+  const objects = classic ? adaptObjectsForClassic(built.objects) : built.objects;
   return {
     config: def,
-    objects: built.objects,
+    objects,
     endX: built.endX,
     groundY: GROUND_Y,
     ceilingY: CEILING_Y,
+    classic: Boolean(classic),
   };
 }

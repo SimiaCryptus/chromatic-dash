@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-adaptive-audio",
+  "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:45:58.891Z",
+  "clockOriginEpochMs": 1796935540665,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 18226
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 18226,
+      "durationMs": 18226,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 4: ThemeCAD Spectrum picker, Lock Theme vs live drift, Tartlet Synth drawer, and Sound controls",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 18197,
+        "durationMs": 18227
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "Spectrum",
+      "startMs": 1422,
+      "endMs": 1896,
+      "point": {
+        "x": 1180.1,
+        "y": 28.1,
+        "normX": 0.8195,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 1136.3,
+        "y": 11,
+        "width": 87.5,
+        "height": 34.3,
+        "normX": 0.7891,
+        "normY": 0.011,
+        "normWidth": 0.0608,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "summary",
+        "className": "btn-subtle",
+        "text": "Spectrum"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 235
+      },
+      "id": 1,
+      "durationMs": 474
+    },
+    {
+      "kind": "click",
+      "label": "toggle-lock-theme",
+      "startMs": 3087,
+      "endMs": 3551,
+      "point": {
+        "x": 1021.3,
+        "y": 75.8,
+        "normX": 0.7093,
+        "normY": 0.0758
+      },
+      "box": {
+        "x": 1014.8,
+        "y": 69.3,
+        "width": 13,
+        "height": 13,
+        "normX": 0.7048,
+        "normY": 0.0693,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle-lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 1921
+      },
+      "id": 2,
+      "durationMs": 464
+    },
+    {
+      "kind": "click",
+      "label": "Quest Log",
+      "startMs": 4572,
+      "endMs": 5044,
+      "point": {
+        "x": 1108.8,
+        "y": 260.8,
+        "normX": 0.77,
+        "normY": 0.2608
+      },
+      "box": {
+        "x": 1002.8,
+        "y": 247.3,
+        "width": 212,
+        "height": 27,
+        "normX": 0.6964,
+        "normY": 0.2473,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Quest Log"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3559
+      },
+      "id": 3,
+      "durationMs": 472
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-theme-quest-log",
+      "startMs": 5218,
+      "endMs": 5395,
+      "data": {
+        "slug": "01-theme-quest-log",
+        "narrative": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
+        "imageRelPath": "screenshots/01-01-theme-quest-log.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 177
+    },
+    {
+      "kind": "click",
+      "label": "Jungle Biome",
+      "startMs": 6461,
+      "endMs": 6920,
+      "point": {
+        "x": 1108.8,
+        "y": 231.8,
+        "normX": 0.77,
+        "normY": 0.2318
+      },
+      "box": {
+        "x": 1002.8,
+        "y": 218.3,
+        "width": 212,
+        "height": 27,
+        "normX": 0.6964,
+        "normY": 0.2183,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Jungle Biome"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 5395
+      },
+      "id": 5,
+      "durationMs": 459
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-theme-jungle-biome",
+      "startMs": 7076,
+      "endMs": 7266,
+      "data": {
+        "slug": "02-theme-jungle-biome",
+        "narrative": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
+        "imageRelPath": "screenshots/02-02-theme-jungle-biome.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 190
+    },
+    {
+      "kind": "click",
+      "label": "toggle-lock-theme",
+      "startMs": 8316,
+      "endMs": 8783,
+      "point": {
+        "x": 1021.3,
+        "y": 75.8,
+        "normX": 0.7093,
+        "normY": 0.0758
+      },
+      "box": {
+        "x": 1014.8,
+        "y": 69.3,
+        "width": 13,
+        "height": 13,
+        "normX": 0.7048,
+        "normY": 0.0693,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle-lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 7266
+      },
+      "id": 7,
+      "durationMs": 467
+    },
+    {
+      "kind": "click",
+      "label": "Spectrum",
+      "startMs": 9852,
+      "endMs": 10330,
+      "point": {
+        "x": 1180.1,
+        "y": 28.1,
+        "normX": 0.8195,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 1136.3,
+        "y": 11,
+        "width": 87.5,
+        "height": 34.3,
+        "normX": 0.7891,
+        "normY": 0.011,
+        "normWidth": 0.0608,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "summary",
+        "className": "btn-subtle",
+        "text": "Spectrum"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 8789
+      },
+      "id": 8,
+      "durationMs": 478
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 11467,
+      "endMs": 11948,
+      "point": {
+        "x": 720,
+        "y": 575.2,
+        "normX": 0.5,
+        "normY": 0.5752
+      },
+      "box": {
+        "x": 656.9,
+        "y": 555.2,
+        "width": 126.3,
+        "height": 40,
+        "normX": 0.4562,
+        "normY": 0.5552,
+        "normWidth": 0.0877,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Play Level 1"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 10330
+      },
+      "id": 9,
+      "durationMs": 481
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-live-chromatic-drift",
+      "startMs": 12891,
+      "endMs": 13049,
+      "data": {
+        "slug": "03-live-chromatic-drift",
+        "narrative": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
+        "imageRelPath": "screenshots/03-03-live-chromatic-drift.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 158
+    },
+    {
+      "kind": "click",
+      "label": "btn-audio-drawer",
+      "startMs": 13953,
+      "endMs": 14431,
+      "point": {
+        "x": 1099.3,
+        "y": 28.1,
+        "normX": 0.7634,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 1070.3,
+        "y": 13.6,
+        "width": 58.1,
+        "height": 29,
+        "normX": 0.7432,
+        "normY": 0.0136,
+        "normWidth": 0.0403,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-audio-drawer",
+        "className": "btn-subtle",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13049
+      },
+      "id": 11,
+      "durationMs": 478
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-tartlet-synth-drawer",
+      "startMs": 14802,
+      "endMs": 14947,
+      "data": {
+        "slug": "04-tartlet-synth-drawer",
+        "narrative": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
+        "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.png",
+        "index": 4
+      },
+      "id": 12,
+      "durationMs": 145
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 15853,
+      "endMs": 16327,
+      "point": {
+        "x": 1018.4,
+        "y": 28.1,
+        "normX": 0.7072,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 974.5,
+        "y": 13.6,
+        "width": 87.7,
+        "height": 29,
+        "normX": 0.6767,
+        "normY": 0.0136,
+        "normWidth": 0.0609,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: On"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14947
+      },
+      "id": 13,
+      "durationMs": 474
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 17426,
+      "endMs": 17866,
+      "point": {
+        "x": 1018.5,
+        "y": 28.1,
+        "normX": 0.7073,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 974.8,
+        "y": 13.6,
+        "width": 87.5,
+        "height": 29,
+        "normX": 0.6769,
+        "normY": 0.0136,
+        "normWidth": 0.0608,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: Off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16507
+      },
+      "id": 14,
+      "durationMs": 440
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-audio-controls",
+      "startMs": 18036,
+      "endMs": 18170,
+      "data": {
+        "slug": "05-audio-controls",
+        "narrative": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
+        "imageRelPath": "screenshots/05-05-audio-controls.png",
+        "index": 5
+      },
+      "id": 15,
+      "durationMs": 134
+    }
+  ]
+}

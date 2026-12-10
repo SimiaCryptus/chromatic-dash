@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Now if you clip a hazard, you respawn straight back at your saved checkpoint with your progress preserved — and pressing X pops the last checkpoint if you ever want to back up.",
+  "durationMs": 9360,
+  "createdAt": "2026-12-10T19:35:25.205Z"
+}

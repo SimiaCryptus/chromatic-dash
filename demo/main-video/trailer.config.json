@@ -1,0 +1,59 @@
+{
+  "projectName": "Chromatic Dash",
+  "tagline": "Tap or hold one button to leap spikes, fly tunnels, and flip gravity across six rhythm-synced obstacle courses with live portals.",
+  "repoUrl": "games.cognotik.com/games/chromatic-dash/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0c1c45",
+    "surface": "#232955",
+    "brand": "#9f90ff",
+    "accent": "#b8a900",
+    "text": "#dae8ff",
+    "textMuted": "#b1bfd5"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Chromatic Dash",
+    "subtitle": "One-button rhythm platforming where portals shift movement, color, and music.",
+    "badges": ["One-Button Rhythm", "6 Portal-Shifting Levels", "11 ThemeCAD Palettes"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Chromatic Dash",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/chromatic-dash/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 13,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-core-rhythm-platforming",
+      "label": "One-Button Rhythm Platforming"
+    },
+    {
+      "slug": "02-portals-and-vehicles",
+      "label": "Portals, Vehicles & Gravity Flips"
+    },
+    {
+      "slug": "03-practice-and-levels",
+      "label": "Practice Mode & Six Escalating Levels"
+    },
+    {
+      "slug": "04-themes-and-adaptive-audio",
+      "label": "Perceptual Themes & Adaptive Synth"
+    }
+  ]
+}

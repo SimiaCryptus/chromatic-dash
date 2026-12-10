@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'"
@@ -70,11 +70,21 @@
             <div id="theme-list" class="theme-list"></div>
           </div>
         </details>
+        <button
+          id="btn-help"
+          type="button"
+          class="btn-subtle btn-icon"
+          aria-label="Help & Keyboard Shortcuts"
+          title="Help & Shortcuts (?)"
+        >
+          ?
+        </button>
       </div>
     </header>
 
     <main class="arena-shell">
       <div class="rule-strip">
+        <span id="pill-classic" class="rule-pill pill-classic" hidden>CLASSIC</span>
         <span id="pill-mode" class="rule-pill pill-portal">CUBE</span>
         <span id="pill-gravity" class="rule-pill pill-pad">NORMAL G</span>
         <span id="pill-speed" class="rule-pill pill-danger">1.0× SPEED</span>
@@ -89,10 +99,38 @@
           aria-label="Chromatic Dash Playfield"
         ></canvas>
 
-        <section id="game-overlay" class="overlay" aria-live="assertive">
+        <section
+          id="game-overlay"
+          class="overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overlay-title"
+          aria-live="assertive"
+        >
           <div class="overlay-card">
             <h2 id="overlay-title">Chromatic Dash</h2>
             <p id="overlay-subtitle"></p>
+            <div id="mode-picker" class="mode-picker" role="group" aria-label="Game Mode">
+              <button
+                id="btn-mode-signature"
+                type="button"
+                class="mode-btn active"
+                aria-pressed="true"
+              >
+                Signature
+              </button>
+              <button
+                id="btn-mode-classic"
+                type="button"
+                class="mode-btn"
+                aria-pressed="false"
+              >
+                Classic
+              </button>
+            </div>
+            <p id="mode-desc" class="mode-desc">
+              Form-shifting portals, gravity flips &amp; 4 vehicle modes
+            </p>
             <div id="level-picker" class="level-picker" aria-label="Select Level"></div>
             <p id="overlay-meta" class="overlay-meta"></p>
             <div class="overlay-actions">
@@ -102,6 +140,54 @@
               <button id="btn-secondary" type="button" class="btn-subtle" hidden>
                 Replay
               </button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="help-modal"
+          class="overlay help-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="help-title"
+          hidden
+        >
+          <div class="overlay-card help-card">
+            <h2 id="help-title">Controls &amp; Modes</h2>
+            <p class="help-intro">
+              Tap or hold anywhere on the playfield — or use the keyboard — to jump, fly, and sync with the beat.
+            </p>
+            <dl class="shortcut-list">
+              <div class="shortcut-row">
+                <dt><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> / Tap</dt>
+                <dd>Jump (Cube) · Thrust (Ship) · Flip (Ball) · Ascend (Wave)</dd>
+              </div>
+              <div class="shortcut-row">
+                <dt><kbd>Esc</kbd> / <kbd>P</kbd></dt>
+                <dd>Close dialog or Pause / Resume</dd>
+              </div>
+              <div class="shortcut-row">
+                <dt><kbd>R</kbd></dt>
+                <dd>Restart current attempt</dd>
+              </div>
+              <div class="shortcut-row">
+                <dt><kbd>Z</kbd> / <kbd>X</kbd></dt>
+                <dd>Place / remove Practice checkpoint</dd>
+              </div>
+              <div class="shortcut-row">
+                <dt><kbd>M</kbd></dt>
+                <dd>Toggle sound mute</dd>
+              </div>
+              <div class="shortcut-row">
+                <dt><kbd>?</kbd> / <kbd>F1</kbd></dt>
+                <dd>Toggle this Help dialog</dd>
+              </div>
+            </dl>
+            <p class="help-modes">
+              <strong>Classic Mode (<code>?classic=1</code>):</strong> Pure single-form Cube runner on flat &amp; stepped geometry — no form-shift or gravity-flip portals. Classic best percentages are tracked separately.
+            </p>
+            <div class="overlay-actions">
+              <button id="btn-help-close" type="button" class="btn-primary">Got it</button>
             </div>
           </div>
         </section>

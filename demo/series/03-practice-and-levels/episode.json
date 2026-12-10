@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-practice-and-levels",
+  "title": "Episode 3 — Practice Mode & Six Escalating Levels",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:59:23.139Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 75.2,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: 6-level selector, Practice Mode checkpoints (Z/X), checkpoint respawn, and Level Complete",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector.",
+          "imageRelPath": "screenshots/01-01-six-levels.png",
+          "alt": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 5 (Polychrome Core) selected with Practice Mode enabled and synced to the page URL.",
+          "imageRelPath": "screenshots/02-02-practice-enabled.png",
+          "alt": "Level 5 (Polychrome Core) selected with Practice Mode enabled and synced to the page URL."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Manual Practice Mode checkpoint placed mid-run in Polychrome Core with Z.",
+          "imageRelPath": "screenshots/03-03-checkpoint-placed.png",
+          "alt": "Manual Practice Mode checkpoint placed mid-run in Polychrome Core with Z."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Respawned directly at the saved Practice checkpoint without resetting to 0%.",
+          "imageRelPath": "screenshots/04-04-checkpoint-respawn.png",
+          "alt": "Respawned directly at the saved Practice checkpoint without resetting to 0%."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression.",
+          "imageRelPath": "screenshots/05-05-level-complete.png",
+          "alt": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression."
+        }
+      ],
+      "durationMs": 73765
+    }
+  ]
+}

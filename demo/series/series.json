@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T17:50:46.038Z",
+  "episodes": [
+    {
+      "slug": "01-core-rhythm-platforming",
+      "title": "Episode 1 — One-Button Rhythm Platforming",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-portals-and-vehicles",
+      "title": "Episode 2 — Portals, Vehicles & Gravity Flips",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-practice-and-levels",
+      "title": "Episode 3 — Practice Mode & Six Escalating Levels",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-themes-and-adaptive-audio",
+      "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

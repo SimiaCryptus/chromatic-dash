@@ -17,6 +17,7 @@ const progressEl = document.getElementById('hud-progress');
 const bestEl = document.getElementById('hud-best');
 const attemptEl = document.getElementById('hud-attempt');
 const coinsEl = document.getElementById('hud-coins');
+const pillClassic = document.getElementById('pill-classic');
 const pillMode = document.getElementById('pill-mode');
 const pillGravity = document.getElementById('pill-gravity');
 const pillSpeed = document.getElementById('pill-speed');
@@ -27,6 +28,10 @@ const overlay = document.getElementById('game-overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlaySubtitle = document.getElementById('overlay-subtitle');
 const overlayMeta = document.getElementById('overlay-meta');
+const modePicker = document.getElementById('mode-picker');
+const btnModeSignature = document.getElementById('btn-mode-signature');
+const btnModeClassic = document.getElementById('btn-mode-classic');
+const modeDesc = document.getElementById('mode-desc');
 const levelPicker = document.getElementById('level-picker');
 const primaryBtn = document.getElementById('btn-primary');
 const secondaryBtn = document.getElementById('btn-secondary');
@@ -35,8 +40,13 @@ const pauseBtn = document.getElementById('btn-pause');
 const muteBtn = document.getElementById('btn-mute');
 const audioDrawerBtn = document.getElementById('btn-audio-drawer');
 const audioDrawer = document.getElementById('audio-drawer');
+const themeDropdown = document.querySelector('.theme-dropdown');
 const themeMenu = document.getElementById('theme-list');
 const lockThemeToggle = document.getElementById('toggle-lock-theme');
+const helpBtn = document.getElementById('btn-help');
+const helpModal = document.getElementById('help-modal');
+const helpCloseBtn = document.getElementById('btn-help-close');
+const stageWrap = document.querySelector('.stage-wrap');
 
 // Linkable URL settings (preserves unrelated params like ?theme= and ?mute=)
 const urlSettings = createUrlSettings({
@@ -45,6 +55,11 @@ const urlSettings = createUrlSettings({
       default: 1,
       parse: parsers.int(1, LEVELS.length, 1),
       serialize: (v) => String(v),
+    },
+    classic: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
     },
     practice: {
       default: false,
@@ -58,6 +73,17 @@ const urlSettings = createUrlSettings({
     },
   },
 });
+
+function hasClassicModeAlias() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('mode') === 'classic';
+}
+
+function shouldAutostart() {
+  const params = new URLSearchParams(window.location.search);
+  const auto = params.get('autostart');
+  return auto === '1' || auto === 'true' || params.has('room');
+}
 
 function syncMuteButton(prefs) {
   const muted = Boolean(prefs?.muted);
@@ -159,15 +185,38 @@ function renderLevelPicker(state = game) {
   }
 }
 
+// Sync Classic Mode controls & HUD indicator
+function syncModeUi(state = game) {
+  const isClassic = Boolean(state.classicMode);
+  if (pillClassic) pillClassic.hidden = !isClassic;
+  if (pillGravity) pillGravity.hidden = isClassic;
+  if (btnModeSignature) {
+    btnModeSignature.classList.toggle('active', !isClassic);
+    btnModeSignature.setAttribute('aria-pressed', String(!isClassic));
+  }
+  if (btnModeClassic) {
+    btnModeClassic.classList.toggle('active', isClassic);
+    btnModeClassic.setAttribute('aria-pressed', String(isClassic));
+  }
+  if (modeDesc) {
+    modeDesc.textContent = isClassic
+      ? 'Classic Single-Form Runner · Pure Cube jumping, no form or gravity portals'
+      : 'Form-shifting portals, gravity flips & 4 vehicle modes';
+  }
+}
+
 // Overlay management
 function syncOverlay(state = game) {
   const { phase, levelConfig, attempts, coinsCollected, totalCoins } = state;
 
   practiceBtn.textContent = state.practiceMode ? 'Practice: On' : 'Practice: Off';
   practiceBtn.setAttribute('aria-pressed', String(state.practiceMode));
+  syncModeUi(state);
+
   if (booted) {
     urlSettings.write({
       level: state.levelId,
+      classic: state.classicMode,
       practice: state.practiceMode,
       lockTheme: lockThemeToggle.checked,
     });
@@ -182,19 +231,26 @@ function syncOverlay(state = game) {
   overlay.hidden = false;
   if (phase === 'title') {
     overlayTitle.textContent = 'Chromatic Dash';
-    overlaySubtitle.textContent = levelConfig.subtitle;
+    overlaySubtitle.textContent = state.classicMode
+      ? `Classic Cube Runner — ${levelConfig.title}`
+      : levelConfig.subtitle;
+    if (modePicker) modePicker.hidden = false;
+    if (modeDesc) modeDesc.hidden = false;
     levelPicker.hidden = false;
     renderLevelPicker(state);
     overlayMeta.textContent =
-      'Jump / Fly: Hold Space, ↑, W, or Click  •  Practice Checkpoints: Z / X  •  Pause: P';
+      'Jump / Fly: Hold Space, ↑, W, or Click  •  Practice Checkpoints: Z / X  •  Pause: P / Esc  •  Help: ?';
     primaryBtn.textContent = `Play Level ${levelConfig.id}`;
     primaryBtn.hidden = false;
     secondaryBtn.hidden = true;
   } else if (phase === 'paused') {
     overlayTitle.textContent = 'Paused';
     overlaySubtitle.textContent = `Level ${levelConfig.id}: ${levelConfig.title} (${state.getProgressPercent()}%)`;
+    if (modePicker) modePicker.hidden = true;
+    if (modeDesc) modeDesc.hidden = true;
     levelPicker.hidden = true;
-    overlayMeta.textContent = `Attempt ${attempts}  •  Mode: ${state.getModeLabel()}  •  Best: ${state.getBestPercent()}%`;
+    const rulesetLabel = state.classicMode ? 'Classic Cube' : state.getModeLabel();
+    overlayMeta.textContent = `Attempt ${attempts}  •  Mode: ${rulesetLabel}  •  Best: ${state.getBestPercent()}%`;
     primaryBtn.textContent = 'Resume';
     primaryBtn.hidden = false;
     secondaryBtn.textContent = 'Level Select';
@@ -203,11 +259,15 @@ function syncOverlay(state = game) {
   } else if (phase === 'levelClear') {
     overlayTitle.textContent = `Level ${levelConfig.id} Complete!`;
     overlaySubtitle.textContent = `${levelConfig.title} cleared in ${attempts} attempt${attempts === 1 ? '' : 's'} · Prisms: ${coinsCollected}/${totalCoins}`;
+    if (modePicker) modePicker.hidden = false;
+    if (modeDesc) modeDesc.hidden = false;
     levelPicker.hidden = false;
     renderLevelPicker(state);
     overlayMeta.textContent = state.practiceMode
       ? 'Cleared in Practice Mode — turn Practice Off to record official 100%!'
-      : 'Spectrum synchronized — ready for the next rhythm gauntlet!';
+      : state.classicMode
+        ? 'Classic Cube run complete — try the next level or switch to Signature Mode!'
+        : 'Spectrum synchronized — ready for the next rhythm gauntlet!';
     const hasNext = levelConfig.id < LEVELS.length;
     primaryBtn.textContent = hasNext ? `Next: Level ${levelConfig.id + 1}` : 'Replay Finale';
     primaryBtn.hidden = false;
@@ -215,6 +275,49 @@ function syncOverlay(state = game) {
     secondaryBtn.hidden = false;
   }
 }
+
+btnModeSignature?.addEventListener('click', () => {
+  game.setClassicMode(false, { nextPhase: game.phase === 'levelClear' ? 'title' : game.phase });
+});
+
+btnModeClassic?.addEventListener('click', () => {
+  game.setClassicMode(true, { nextPhase: game.phase === 'levelClear' ? 'title' : game.phase });
+});
+
+let helpReturnFocus = null;
+function openHelpModal() {
+  if (!helpModal || !helpModal.hidden) return;
+  helpReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  if (game.phase === 'playing') {
+    game.pause();
+  }
+  helpModal.hidden = false;
+  helpCloseBtn?.focus();
+}
+
+function closeHelpModal() {
+  if (!helpModal || helpModal.hidden) return;
+  helpModal.hidden = true;
+  if (helpReturnFocus && typeof helpReturnFocus.focus === 'function') {
+    helpReturnFocus.focus();
+  }
+  helpReturnFocus = null;
+}
+
+helpBtn?.addEventListener('click', () => {
+  if (helpModal?.hidden) openHelpModal();
+  else closeHelpModal();
+});
+
+helpCloseBtn?.addEventListener('click', () => {
+  closeHelpModal();
+});
+
+helpModal?.addEventListener('click', (e) => {
+  if (e.target === helpModal) {
+    closeHelpModal();
+  }
+});
 
 primaryBtn.addEventListener('click', async () => {
   primaryBtn.blur();
@@ -286,9 +389,73 @@ window.addEventListener('pointercancel', () => {
 // Keyboard controls
 const JUMP_KEYS = new Set([' ', 'ArrowUp', 'w', 'W']);
 
+function isEditableElement(el) {
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
 window.addEventListener('keydown', async (e) => {
+  // Never swallow browser/OS shortcuts (Ctrl/Cmd/Alt combinations, including Alt+G)
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  const active = document.activeElement;
+
+  // Escape always closes topmost modal/drawer, blurs focused inputs, or toggles Pause
+  if (e.key === 'Escape') {
+    if (helpModal && !helpModal.hidden) {
+      e.preventDefault();
+      closeHelpModal();
+      return;
+    }
+    if (themeDropdown?.open) {
+      e.preventDefault();
+      themeDropdown.open = false;
+      return;
+    }
+    if (!audioDrawer.hidden) {
+      e.preventDefault();
+      audioDrawer.hidden = true;
+      audioDrawerBtn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    if (isEditableElement(active)) {
+      active.blur();
+      return;
+    }
+    game.togglePause();
+    return;
+  }
+
+  // Ignore single-key game shortcuts while typing in inputs/selects
+  if (isEditableElement(active)) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    if (helpModal?.hidden) openHelpModal();
+    else closeHelpModal();
+    return;
+  }
+
+  // Block gameplay shortcuts while Help modal is open
+  if (helpModal && !helpModal.hidden) return;
+
+  if (e.key === 'Enter') {
+    if (
+      active?.tagName === 'BUTTON' &&
+      !active.hidden &&
+      active.offsetParent !== null
+    ) {
+      return;
+    }
+    if (game.phase === 'title' || game.phase === 'paused' || game.phase === 'levelClear') {
+      e.preventDefault();
+      primaryBtn.click();
+    }
+    return;
+  }
+
   if (JUMP_KEYS.has(e.key)) {
-    const active = document.activeElement;
     if (
       e.key === ' ' &&
       active?.tagName === 'BUTTON' &&
@@ -304,7 +471,7 @@ window.addEventListener('keydown', async (e) => {
     } else if (game.phase === 'playing') {
       game.pressJump();
     }
-  } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+  } else if (e.key === 'p' || e.key === 'P') {
     game.togglePause();
   } else if (e.key === 'r' || e.key === 'R') {
     if (game.phase === 'playing' || game.phase === 'dying' || game.phase === 'paused') {
@@ -328,7 +495,19 @@ window.addEventListener('keyup', (e) => {
   }
 });
 
+// Auto-pause when tab is hidden so returning never causes an unfair crash
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    game.releaseJump();
+    game.pause();
+  }
+});
+
 window.addEventListener('resize', () => renderer.resize());
+if (typeof ResizeObserver !== 'undefined' && stageWrap) {
+  const ro = new ResizeObserver(() => renderer.resize());
+  ro.observe(stageWrap);
+}
 
 // Throttled HUD refresh
 let hudAccum = 0;
@@ -364,21 +543,32 @@ const loop = new GameLoop({
 });
 
 const initialSettings = urlSettings.read();
+const initialClassic = initialSettings.classic || hasClassicModeAlias();
 lockThemeToggle.checked = initialSettings.lockTheme;
 colorGraph.setLocked(initialSettings.lockTheme);
 if (initialSettings.practice) {
   game.setPracticeMode(true);
 }
+if (initialClassic) {
+  game.setClassicMode(true, { nextPhase: 'title' });
+}
 if (initialSettings.level !== 1) {
   game.loadLevel(initialSettings.level, 'title');
+}
+if (shouldAutostart()) {
+  game.startLevel(game.levelId);
 }
 booted = true;
 
 urlSettings.onNavigate((next) => {
+  const nextClassic = next.classic || hasClassicModeAlias();
   lockThemeToggle.checked = next.lockTheme;
   colorGraph.setLocked(next.lockTheme);
   if (game.practiceMode !== next.practice) {
     game.setPracticeMode(next.practice);
+  }
+  if (game.classicMode !== nextClassic) {
+    game.setClassicMode(nextClassic, { nextPhase: 'title' });
   }
   if (game.levelId !== next.level) {
     game.loadLevel(next.level, 'title');
@@ -386,6 +576,9 @@ urlSettings.onNavigate((next) => {
 });
 
 syncOverlay(game);
+if (game.phase === 'title') {
+  primaryBtn.focus({ preventScroll: true });
+}
 loop.start();
 
 // Expose state for automated Playwright testing and inspection

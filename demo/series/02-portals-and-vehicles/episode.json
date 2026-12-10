@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-portals-and-vehicles",
+  "title": "Episode 2 — Portals, Vehicles & Gravity Flips",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:58:01.094Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 78.4,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Jump orbs, Ship flight, Ball gravity flips, Wave corridors, and Hyper speed",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Ship mode gliding through Stereo Prism's floor-and-ceiling pillar corridor after crossing the Ship portal.",
+          "imageRelPath": "screenshots/01-01-ship-flight.png",
+          "alt": "Ship mode gliding through Stereo Prism's floor-and-ceiling pillar corridor after crossing the Ship portal."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes.",
+          "imageRelPath": "screenshots/02-02-ball-gravity-flip.png",
+          "alt": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Wave mode carving 45-degree diagonal trails through Level 4's staggered corridor.",
+          "imageRelPath": "screenshots/03-03-wave-corridor.png",
+          "alt": "Wave mode carving 45-degree diagonal trails through Level 4's staggered corridor."
+        },
+        {
+          "kind": "screenshot",
+          "text": "1.5× Hyper speed sprint in Level 4 with shifted OKLab palette and high-intensity trail.",
+          "imageRelPath": "screenshots/04-04-hyper-speed-portal.png",
+          "alt": "1.5× Hyper speed sprint in Level 4 with shifted OKLab palette and high-intensity trail."
+        }
+      ],
+      "durationMs": 77007
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-core-rhythm-platforming",
+  "title": "Episode 1 — One-Button Rhythm Platforming",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:52:16.784Z",
+  "clockOriginEpochMs": 1796935851873,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 71840,
+    "rawVideoDurationMs": 71320
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 18,
+      "endMs": 2608,
+      "durationMs": 2590,
+      "label": "One-Button Rhythm Platforming"
+    },
+    "gameplay": {
+      "startMs": 2608,
+      "endMs": 66196,
+      "durationMs": 63588,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 66196,
+      "endMs": 70307,
+      "durationMs": 4111,
+      "label": "Explore Chromatic Dash"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Core one-button Cube jumps, pads, attempts, and pause",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 70309,
+        "durationMs": 70368
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "One-Button Rhythm Platforming",
+      "startMs": 18,
+      "endMs": 2608,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "One-Button Rhythm Platforming",
+        "subtitle": "Launch Stereo Prism, time Cube jumps over spikes and platforms, ride jump pads, and track attempts.",
+        "commands": [
+          "Space / Click",
+          "Jump Pads",
+          "P Pause"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2590
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3161,
+      "endMs": 10921,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Chromatic Dash — a one-button rhythm platformer where color and music react live to every portal you cross.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-title-screen",
+      "startMs": 11419,
+      "endMs": 11792,
+      "data": {
+        "slug": "01-title-screen",
+        "narrative": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
+        "imageRelPath": "screenshots/01-01-title-screen.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 373
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11793,
+      "endMs": 24193,
+      "durationMs": 12400,
+      "data": {
+        "cueIndex": 2,
+        "text": "Hit Play Level One to launch Stereo Prism. Your Cube races forward automatically — tap or hold Space, Up, W, or Click to leap cleanly over spikes and onto beveled platforms.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 13173,
+      "endMs": 13890,
+      "point": {
+        "x": 720,
+        "y": 575.2,
+        "normX": 0.5,
+        "normY": 0.5752
+      },
+      "box": {
+        "x": 656.9,
+        "y": 555.2,
+        "width": 126.3,
+        "height": 40,
+        "normX": 0.4562,
+        "normY": 0.5552,
+        "normWidth": 0.0877,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Play Level 1"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11794
+      },
+      "id": 5,
+      "durationMs": 717
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-cube-jumps",
+      "startMs": 24720,
+      "endMs": 24957,
+      "data": {
+        "slug": "02-cube-jumps",
+        "narrative": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
+        "imageRelPath": "screenshots/02-02-cube-jumps.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 237
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24958,
+      "endMs": 35518,
+      "durationMs": 10560,
+      "data": {
+        "cueIndex": 3,
+        "text": "Yellow jump pads launch your icon across wide spike pits onto elevated decks, while the top bar tracks live progress, best run, attempts, and collectible Prism Coins.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-jump-pad-boost",
+      "startMs": 36073,
+      "endMs": 36306,
+      "data": {
+        "slug": "03-jump-pad-boost",
+        "narrative": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
+        "imageRelPath": "screenshots/03-03-jump-pad-boost.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 233
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 36366,
+      "endMs": 44846,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 4,
+        "text": "Clip a single spike and your Cube shatters in a brief crimson flash, then snaps straight back into the beat for the next attempt with zero downtime.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-crash-and-respawn",
+      "startMs": 45402,
+      "endMs": 45664,
+      "data": {
+        "slug": "04-crash-and-respawn",
+        "narrative": "Instant respawn after a spike collision, incrementing the Attempt counter.",
+        "imageRelPath": "screenshots/04-04-crash-and-respawn.png",
+        "index": 4
+      },
+      "id": 10,
+      "durationMs": 262
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 45666,
+      "endMs": 54146,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 5,
+        "text": "Press P or Escape at any time to pause your run, check your current percentage and active vehicle mode, or jump back to the level selector.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "key",
+      "label": "p",
+      "startMs": 45667,
+      "endMs": 46011,
+      "data": {
+        "key": "p"
+      },
+      "id": 12,
+      "durationMs": 344
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-pause-overlay",
+      "startMs": 54615,
+      "endMs": 54943,
+      "data": {
+        "slug": "05-pause-overlay",
+        "narrative": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
+        "imageRelPath": "screenshots/05-05-pause-overlay.png",
+        "index": 5
+      },
+      "id": 13,
+      "durationMs": 328
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 56373,
+      "endMs": 56901,
+      "point": {
+        "x": 666.7,
+        "y": 460.2,
+        "normX": 0.463,
+        "normY": 0.4602
+      },
+      "box": {
+        "x": 615.6,
+        "y": 440.2,
+        "width": 102.1,
+        "height": 40,
+        "normX": 0.4275,
+        "normY": 0.4402,
+        "normWidth": 0.0709,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54943
+      },
+      "id": 14,
+      "durationMs": 528
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 56978,
+      "endMs": 65698,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 6,
+        "text": "That is the core one-button loop of Chromatic Dash. Next, we will cross portals to transform into Ship, Ball, and Wave vehicles.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Dash",
+      "startMs": 66196,
+      "endMs": 70307,
+      "box": {
+        "x": 164.3,
+        "y": 266.1,
+        "width": 1111.5,
+        "height": 486,
+        "normX": 0.1141,
+        "normY": 0.2661,
+        "normWidth": 0.7718,
+        "normHeight": 0.486
+      },
+      "data": {
+        "heading": "Explore Chromatic Dash",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-dash/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 951.2,
+          "y": 363,
+          "width": 255.1,
+          "height": 282,
+          "normX": 0.6606,
+          "normY": 0.363,
+          "normWidth": 0.1772,
+          "normHeight": 0.282
+        }
+      },
+      "id": 16,
+      "durationMs": 4111
+    }
+  ]
+}

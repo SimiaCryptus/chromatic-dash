@@ -44,7 +44,7 @@ function rectOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
  * Advance player physics by one fixed timestep `dt`.
  * Returns an events object so GameState can fire SFX, particles, and ChromaticGraph shifts.
  */
-export function stepPhysics(player, levelObjects, input, dt) {
+export function stepPhysics(player, levelObjects, input, dt, { classicMode = false } = {}) {
   const events = {
     jumped: false,
     landed: false,
@@ -56,6 +56,11 @@ export function stepPhysics(player, levelObjects, input, dt) {
   };
 
   if (!player.alive) return events;
+
+  if (classicMode) {
+    player.mode = MODES.CUBE;
+    player.gravityDir = 1;
+  }
 
   const speed = BASE_SPEED * player.speedMult;
   const prevX = player.x;

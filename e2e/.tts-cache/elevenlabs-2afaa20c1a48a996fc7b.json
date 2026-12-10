@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Chromatic Dash — a one-button rhythm platformer where color and music react live to every portal you cross.",
+  "durationMs": 7760,
+  "createdAt": "2026-12-10T19:32:12.308Z"
+}

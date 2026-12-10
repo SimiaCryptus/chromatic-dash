@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Yellow jump pads launch your icon across wide spike pits onto elevated decks, while the top bar tracks live progress, best run, attempts, and collectible Prism Coins.",
+  "durationMs": 10560,
+  "createdAt": "2026-12-10T19:32:20.012Z"
+}

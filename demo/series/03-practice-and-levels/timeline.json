@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-practice-and-levels",
+  "title": "Episode 3 — Practice Mode & Six Escalating Levels",
+  "projectName": "Chromatic Dash",
+  "generatedAt": "2026-12-10T20:59:23.137Z",
+  "clockOriginEpochMs": 1796936281175,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 75200,
+    "rawVideoDurationMs": 74680
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2469,
+      "durationMs": 2467,
+      "label": "Practice Mode & Six Levels"
+    },
+    "gameplay": {
+      "startMs": 2469,
+      "endMs": 69826,
+      "durationMs": 67357,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 69826,
+      "endMs": 73730,
+      "durationMs": 3904,
+      "label": "Explore Chromatic Dash"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: 6-level selector, Practice Mode checkpoints (Z/X), checkpoint respawn, and Level Complete",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 73731,
+        "durationMs": 73765
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Practice Mode & Six Levels",
+      "startMs": 2,
+      "endMs": 2469,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Practice Mode & Six Levels",
+        "subtitle": "Browse all six stages, drop manual checkpoints with Z and X, respawn mid-level, and clear the finish beam.",
+        "commands": [
+          "6 Stages",
+          "Practice Mode",
+          "Z / X Checkpoints"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2467
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2732,
+      "endMs": 13452,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 1,
+        "text": "Chromatic Dash features six hand-crafted stages — from Easy Stereo Prism all the way to Demon-tier Spectrum Finale — each with its own biome palette and rhythm patterns.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-six-levels",
+      "startMs": 13916,
+      "endMs": 14104,
+      "data": {
+        "slug": "01-six-levels",
+        "narrative": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector.",
+        "imageRelPath": "screenshots/01-01-six-levels.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 188
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14104,
+      "endMs": 24904,
+      "durationMs": 10800,
+      "data": {
+        "cueIndex": 2,
+        "text": "Pick any stage directly from the level selector, like Level Five, Polychrome Core, and click Practice in the top bar to drill tricky sections without restarting from zero percent.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "5. Polychrome Core Insane · Best 0%",
+      "startMs": 15218,
+      "endMs": 15702,
+      "point": {
+        "x": 720,
+        "y": 471.4,
+        "normX": 0.5,
+        "normY": 0.4714
+      },
+      "box": {
+        "x": 640.3,
+        "y": 448.4,
+        "width": 159.3,
+        "height": 46,
+        "normX": 0.4447,
+        "normY": 0.4484,
+        "normWidth": 0.1106,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "className": "level-chip",
+        "text": "5. Polychrome Core Insane · Best 0%"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14104
+      },
+      "id": 5,
+      "durationMs": 484
+    },
+    {
+      "kind": "click",
+      "label": "btn-practice",
+      "startMs": 16875,
+      "endMs": 17344,
+      "point": {
+        "x": 848.2,
+        "y": 28.1,
+        "normX": 0.589,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 799.6,
+        "y": 13.6,
+        "width": 97.1,
+        "height": 29,
+        "normX": 0.5553,
+        "normY": 0.0136,
+        "normWidth": 0.0674,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-practice",
+        "className": "btn-subtle",
+        "text": "Practice: Off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15712
+      },
+      "id": 6,
+      "durationMs": 469
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-practice-enabled",
+      "startMs": 25368,
+      "endMs": 25539,
+      "data": {
+        "slug": "02-practice-enabled",
+        "narrative": "Level 5 (Polychrome Core) selected with Practice Mode enabled and synced to the page URL.",
+        "imageRelPath": "screenshots/02-02-practice-enabled.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 171
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 25539,
+      "endMs": 35459,
+      "durationMs": 9920,
+      "data": {
+        "cueIndex": 3,
+        "text": "In Practice Mode, checkpoints drop automatically every few seconds, or you can press Z at any moment to place a glowing emerald checkpoint ring right where you stand.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 26634,
+      "endMs": 27116,
+      "point": {
+        "x": 720,
+        "y": 565.1,
+        "normX": 0.5,
+        "normY": 0.5651
+      },
+      "box": {
+        "x": 656.9,
+        "y": 545.1,
+        "width": 126.3,
+        "height": 40,
+        "normX": 0.4562,
+        "normY": 0.5451,
+        "normWidth": 0.0877,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Play Level 5"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25539
+      },
+      "id": 9,
+      "durationMs": 482
+    },
+    {
+      "kind": "key",
+      "label": "z",
+      "startMs": 28763,
+      "endMs": 29111,
+      "data": {
+        "key": "z"
+      },
+      "id": 10,
+      "durationMs": 348
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-checkpoint-placed",
+      "startMs": 35994,
+      "endMs": 36176,
+      "data": {
+        "slug": "03-checkpoint-placed",
+        "narrative": "Manual Practice Mode checkpoint placed mid-run in Polychrome Core with Z.",
+        "imageRelPath": "screenshots/03-03-checkpoint-placed.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 182
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 36223,
+      "endMs": 45583,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 4,
+        "text": "Now if you clip a hazard, you respawn straight back at your saved checkpoint with your progress preserved — and pressing X pops the last checkpoint if you ever want to back up.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "key",
+      "label": "x",
+      "startMs": 38046,
+      "endMs": 38387,
+      "data": {
+        "key": "x"
+      },
+      "id": 13,
+      "durationMs": 341
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-checkpoint-respawn",
+      "startMs": 46228,
+      "endMs": 47060,
+      "data": {
+        "slug": "04-checkpoint-respawn",
+        "narrative": "Respawned directly at the saved Practice checkpoint without resetting to 0%.",
+        "imageRelPath": "screenshots/04-04-checkpoint-respawn.png",
+        "index": 4
+      },
+      "id": 14,
+      "durationMs": 832
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 47170,
+      "endMs": 57410,
+      "durationMs": 10240,
+      "data": {
+        "cueIndex": 5,
+        "text": "Once you master the rhythm, turn Practice Off and cross the finish beam to trigger the Level Complete celebration, recording your official one-hundred-percent clear and Prism Coins.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "click",
+      "label": "btn-practice",
+      "startMs": 49646,
+      "endMs": 50572,
+      "point": {
+        "x": 848,
+        "y": 28.1,
+        "normX": 0.5889,
+        "normY": 0.0281
+      },
+      "box": {
+        "x": 799.4,
+        "y": 13.6,
+        "width": 97.3,
+        "height": 29,
+        "normX": 0.5551,
+        "normY": 0.0136,
+        "normWidth": 0.0676,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-practice",
+        "className": "btn-subtle",
+        "text": "Practice: On"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 47170
+      },
+      "id": 16,
+      "durationMs": 926
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-level-complete",
+      "startMs": 58164,
+      "endMs": 58404,
+      "data": {
+        "slug": "05-level-complete",
+        "narrative": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression.",
+        "imageRelPath": "screenshots/05-05-level-complete.png",
+        "index": 5
+      },
+      "id": 17,
+      "durationMs": 240
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 58404,
+      "endMs": 69364,
+      "durationMs": 10960,
+      "data": {
+        "cueIndex": 6,
+        "text": "Practice checkpoints and linkable URL settings make learning every stage effortless. Next, we will explore ThemeCAD perceptual palettes and the live Tartlet adaptive synth.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Dash",
+      "startMs": 69826,
+      "endMs": 73730,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Chromatic Dash",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-dash/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 19,
+      "durationMs": 3904
+    }
+  ]
+}

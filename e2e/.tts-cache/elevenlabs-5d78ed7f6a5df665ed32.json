@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "In Practice Mode, checkpoints drop automatically every few seconds, or you can press Z at any moment to place a glowing emerald checkpoint ring right where you stand.",
+  "durationMs": 9920,
+  "createdAt": "2026-12-10T19:35:21.761Z"
+}
