@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "One-Button Rhythm Platforming",
         "subtitle": "Launch Stereo Prism, time Cube jumps over spikes and platforms, ride jump pads, and track attempts.",
-        "commands": [
-          "Space / Click",
-          "Jump Pads",
-          "P Pause"
-        ],
+        "commands": ["Space / Click", "Jump Pads", "P Pause"],
         "theme": "system"
       },
       "id": 1,

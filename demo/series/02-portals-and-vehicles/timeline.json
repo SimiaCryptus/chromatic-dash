@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Portals, Vehicles & Gravity Flips",
         "subtitle": "Master mid-air Jump Orbs, Ship flight, Ball gravity flips, Wave diagonals, and Hyper speed portals.",
-        "commands": [
-          "Ship Portal",
-          "Ball Gravity",
-          "Wave Tunnel",
-          "1.5× Hyper"
-        ],
+        "commands": ["Ship Portal", "Ball Gravity", "Wave Tunnel", "1.5× Hyper"],
         "theme": "system"
       },
       "id": 1,

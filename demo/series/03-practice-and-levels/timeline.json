@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Practice Mode & Six Levels",
         "subtitle": "Browse all six stages, drop manual checkpoints with Z and X, respawn mid-level, and clear the finish beam.",
-        "commands": [
-          "6 Stages",
-          "Practice Mode",
-          "Z / X Checkpoints"
-        ],
+        "commands": ["6 Stages", "Practice Mode", "Z / X Checkpoints"],
         "theme": "system"
       },
       "id": 1,
