@@ -22,7 +22,9 @@ function attachErrorTrackers(page) {
 }
 
 test.describe('Chromatic Dash E2E Suite', () => {
-  test('boots cleanly with zero uncaught errors and renders canvas + HUD + 6 levels', async ({ page }) => {
+  test('boots cleanly with zero uncaught errors and renders canvas + HUD + 6 levels', async ({
+    page,
+  }) => {
     const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -49,7 +51,9 @@ test.describe('Chromatic Dash E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('Spectrum theme picker lists all 11 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
+  test('Spectrum theme picker lists all 11 ThemeCAD themes and supports Lock Theme', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -75,7 +79,9 @@ test.describe('Chromatic Dash E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('Tartlet soundtrack loads cleanly, switches voices per vehicle mode, and Synth/Mute work', async ({ page }) => {
+  test('Tartlet soundtrack loads cleanly, switches voices per vehicle mode, and Synth/Mute work', async ({
+    page,
+  }) => {
     const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -89,7 +95,9 @@ test.describe('Chromatic Dash E2E Suite', () => {
 
     await page.waitForFunction(() => {
       const p = document.getElementById('soundtrack-player');
-      return p && p.playing && p.source && p.source.includes('lead:') && p.source.includes('hyper:');
+      return (
+        p && p.playing && p.source && p.source.includes('lead:') && p.source.includes('hyper:')
+      );
     });
 
     const diagErrors = await page.evaluate(() => {
@@ -103,7 +111,14 @@ test.describe('Chromatic Dash E2E Suite', () => {
       const { audio } = window.__chromaticDash;
       const step = (mode, speedMult = 1.0, n = 10) => {
         for (let i = 0; i < n; i++) {
-          audio.update(0.08, { mode, speedMult, gravityDir: 1, progress: 0.4, yNorm: 0.5, playing: true });
+          audio.update(0.08, {
+            mode,
+            speedMult,
+            gravityDir: 1,
+            progress: 0.4,
+            yNorm: 0.5,
+            playing: true,
+          });
         }
         return audio.getLastParams();
       };
@@ -111,7 +126,14 @@ test.describe('Chromatic Dash E2E Suite', () => {
       const cubeParams = step('cube', 1.0, 10);
       const flushesBeforeSteady = audio.paramFlushCount;
       for (let i = 0; i < 10; i++) {
-        audio.update(0.016, { mode: 'cube', speedMult: 1.0, gravityDir: 1, progress: 0.4, yNorm: 0.5, playing: true });
+        audio.update(0.016, {
+          mode: 'cube',
+          speedMult: 1.0,
+          gravityDir: 1,
+          progress: 0.4,
+          yNorm: 0.5,
+          playing: true,
+        });
       }
       const steadyFlushes = audio.paramFlushCount - flushesBeforeSteady;
 
@@ -139,7 +161,9 @@ test.describe('Chromatic Dash E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('core gameplay: Cube jump, spike crash & respawn, pads, orbs, portals (Ship/Ball/Wave), coins, practice checkpoints, and level complete', async ({ page }) => {
+  test('core gameplay: Cube jump, spike crash & respawn, pads, orbs, portals (Ship/Ball/Wave), coins, practice checkpoints, and level complete', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -281,7 +305,9 @@ test.describe('Chromatic Dash E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('theme transitions maintain WCAG contrast, high chroma, and smooth continuity', async ({ page }) => {
+  test('theme transitions maintain WCAG contrast, high chroma, and smooth continuity', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -289,14 +315,14 @@ test.describe('Chromatic Dash E2E Suite', () => {
       function oklabToLin(c) {
         const l_ = c.L + 0.3963377774 * c.a + 0.2158037573 * c.b;
         const m_ = c.L - 0.1055613458 * c.a - 0.0638541728 * c.b;
-        const s_ = c.L - 0.0894841775 * c.a - 1.2914855480 * c.b;
+        const s_ = c.L - 0.0894841775 * c.a - 1.291485548 * c.b;
         const l = l_ * l_ * l_;
         const m = m_ * m_ * m_;
         const s = s_ * s_ * s_;
         return [
           +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
           -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
         ];
       }
       function lum(c) {

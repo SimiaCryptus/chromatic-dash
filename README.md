@@ -1,62 +1,82 @@
 # Chromatic Dash
 
-**A one-button rhythm runner where colors, music, and movement shift live with every portal you cross.**
+[![CI](https://github.com/Simiacryptus/chromatic-dash/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/chromatic-dash/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://simiacryptus.github.io/chromatic-dash/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/chromatic-dash/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## What is this?
+> **Tap or hold one button to leap spikes, fly through tight tunnels, and flip gravity across six rhythm-synced obstacle courses where every portal shifts your vehicle, OKLab colors, and procedural music.**
 
-Chromatic Dash is a fast-paced, side-scrolling obstacle course played with a single button. Your runner races forward automatically through six hand-crafted stages packed with spikes, ledges, spinning sawblades, bounce pads, mid-air jump rings, and shimmering portals. With just one input—tap or hold—you leap over hazards, fly through narrow tunnels, flip between the floor and the ceiling, and weave along sharp diagonal paths.
+![Chromatic Dash screenshot](demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png)
 
-Each stage tracks your progress percentage, best run, attempt count, and three optional Prism Coins tucked along riskier routes. Reaching the finish beam clears the level, while clipping any hazard shatters your runner and snaps you right back into the beat for another try.
+## Play Online
 
-Because restarts are instant, there is zero waiting between attempts—you can jump right back into a tricky stretch while the rhythm is still fresh in your hands.
+- **Play this repo (GitHub Pages):** https://simiacryptus.github.io/chromatic-dash/
+- **Play in the arcade:** https://games.cognotik.com/games/chromatic-dash/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-## The idea in brief
+## Quick Start (Local Development)
 
-Fast obstacle runners live on instant readability: at high speed you have only fractions of a second to tell a safe ledge from a spike, a jump ring from a gravity portal, or a floor from a ceiling. Chromatic Dash treats color and sound as live cues for that clarity. As you pass through speed and vehicle portals, the entire color scheme glides smoothly into a new mood, while always keeping your runner, safe platforms, hazards, and background crisp and easy to tell apart.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-At the same time, the pulsing electronic soundtrack reacts to how you're moving—switching lead instruments whenever you shift between Cube, Ship, Ball, and Wave, and building brighter energy as you hit high-speed stretches.
+```bash
+git clone https://github.com/Simiacryptus/chromatic-dash.git
+cd chromatic-dash
+./setup
+./serve
+```
 
-## Why it's interesting
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-- **Four distinct vehicle modes on one button.** Portals transform how you move on the fly:
-  - **Cube** leaps in crisp, tumbling arcs over spikes and onto platforms.
-  - **Ship** glides through open air, rising while you hold and descending when you release.
-  - **Ball** snaps gravity between the floor and the ceiling on every tap.
-  - **Wave** carves razor-sharp 45° diagonals through tight corridors.
-- **Interactive rhythm obstacles.** Chain together Yellow and Pink Jump Pads, Yellow, Pink, and Blue Gravity Orbs, gravity inverters, and speed portals ranging from `0.8×` cruise to `1.5×` Hyper speed.
-- **Six escalating stages.** Work your way from welcoming jumps to full-speed gauntlets:
-  1. *Stereo Prism* (Easy) — Cube timing, jump pads, mid-air orbs, and your first Ship glide.
-  2. *Chromatic Pulse* (Normal) — Fast portals, spinning sawblades, and gravity flips.
-  3. *Gravity Flux* (Hard) — Ball-mode floor-to-ceiling runs synced to the beat.
-  4. *Hyper Wave* (Harder) — Diagonal Wave tunnels and `1.5×` Hyper speed stretches.
-  5. *Polychrome Core* (Insane) — All four vehicle modes fused into a continuous gauntlet.
-  6. *Spectrum Finale* (Demon) — Full Hyper speed with inverted Ship flight, Wave slaloms, and Ball flips.
-- **Practice Mode with checkpoints.** Toggle Practice Mode to drop automatic checkpoints as you learn tricky sections, or press `Z` to place and `X` to remove manual checkpoints without resetting to 0%.
-- **Live color drift—or locked palettes.** Watch the world glide across eleven color themes as you hit portals, open the **Spectrum** menu to pick any theme directly, or enable **Lock Theme** for steady, drift-free colors.
-- **Live reactive music.** Open the **Synth** drawer at any time to watch the adaptive soundtrack respond live to your vehicle mode, height, gravity, and speed.
+## Fork & Make It Yours
 
-## Who might enjoy this
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-- Fans of one-button rhythm runners like *Geometry Dash*—or complete newcomers looking for quick, snappy arcade runs with instant restarts.
-- Players who love learning tricky obstacle patterns, hunting all three hidden Prism Coins per stage, and chasing a clean 100% clear.
-- Anyone who enjoys games where the colors and music shift in real time with the action, without ever making hazards hard to read.
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/chromatic-dash/`!
 
-## Playing a game
+### Easy First Tweaks (5-Minute Experiments)
 
-Use a single button to control every vehicle:
+- **Build or remix an obstacle course:** Edit `buildLevel1`–`buildLevel6` in `src/game/levels.js` using the fluent `LevelBuilder` helpers (`.spike()`, `.block()`, `.pad()`, `.orb()`, `.portal()`, `.coin()`).
+- **Tune movement & gravity physics:** Adjust `CUBE_GRAVITY`, `CUBE_JUMP_VEL`, `SHIP_THRUST`, or `COYOTE_TIME` in `src/engine/physics.js`.
+- **Change running speed tiers:** Edit `BASE_SPEED` and `SPEED_MULTIPLIERS` in `src/game/entities.js`.
+- **Remix colors or music:** Edit `theme.themecad.js` and run `npm run solve:theme`, or tweak `audio/soundtrack.tartlet` and validate with `npm run check:audio`.
 
-- **Jump / Fly / Flip:** `Space`, `↑`, `W`, or Click / Touch anywhere on the playfield (hold for continuous Cube jumps, Ship thrust, or Wave ascent).
-- **Pause / Resume:** `P` or `Escape`.
-- **Restart Attempt:** `R`.
-- **Practice Checkpoints:** `Z` to place a checkpoint, `X` to remove the last checkpoint.
-- **Mute / Unmute Audio:** `M` or the **Sound** button in the top bar.
+## Project Map
 
-Choose any of the six levels from the title overlay, toggle Practice Mode, or lock your preferred color theme from the top bar.
+```text
+├── index.html          # Main entry page & HUD shell
+├── style.css           # Layout & theme-aware UI styles
+├── src/
+│   ├── engine/         # Fixed-timestep physics (Cube/Ship/Ball/Wave) & game loop
+│   ├── game/           # Entities, 6 hand-crafted levels, Classic adapter & state
+│   ├── color/          # OKLab math, Chromatic Graph interpolation & theme sync
+│   ├── audio/          # Tartlet adaptive music & procedural Web Audio SFX
+│   ├── render/         # Canvas renderer & trail/shatter effects
+│   └── main.js         # Entrypoint wiring input, Practice checkpoints & HUD
+├── audio/              # Tartlet procedural soundtrack (.tartlet)
+├── tests/              # Fast unit tests (*.test.js) & Playwright specs (*.spec.js)
+├── e2e/                # Narrated demo recording suite
+├── theme.themecad.js   # ThemeCAD color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-Your selected level, Practice Mode state, and theme-lock preference live right in the page URL, so you can bookmark or share any setup directly. Everything runs right in your browser—no installs, no accounts, just open and play.
+## Scripts
 
-## Have an idea? Make it real on GitHub
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, theme/audio checks, tests, and build |
 
-Chromatic Dash is open source on [GitHub](https://github.com/Simiacryptus/chromatic-dash). Whether you spotted a bug, want to share feedback, have an idea for a new stage, obstacle, or mode, or want to fork the project and turn your own twist into a playable game, you're warmly invited to jump in.
+## Contributing & License
 
-You don't need to be a coder—opening an issue with a rough idea is just as welcome as a pull request.
+Ideas, bug reports, custom courses, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
+
+Licensed under the [Apache License 2.0](LICENSE).

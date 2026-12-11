@@ -1,11 +1,4 @@
-import {
-  CEILING_Y,
-  GROUND_Y,
-  MODES,
-  TILE,
-  WORLD_HEIGHT,
-  WORLD_WIDTH,
-} from '../game/entities.js';
+import { CEILING_Y, GROUND_Y, MODES, TILE, WORLD_HEIGHT, WORLD_WIDTH } from '../game/entities.js';
 
 /**
  * Canvas 2D renderer for Chromatic Dash.

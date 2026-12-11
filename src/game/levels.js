@@ -174,10 +174,7 @@ function buildLevel1() {
     .block(51, 0, 4, 1, 2);
 
   // Yellow Jump Pad launch over a 3-spike pit onto high deck
-  b.pad(60, 0, 'yellow')
-    .spikes(61, 3, 0)
-    .block(64, 0, 4, 2, 3)
-    .block(70, 0, 3, 1, 4);
+  b.pad(60, 0, 'yellow').spikes(61, 3, 0).block(64, 0, 4, 2, 3).block(70, 0, 3, 1, 4);
 
   // Mid-air Yellow Orb jump over spikes
   b.spikes(77, 4, 0).orb(79, 2, 'yellow').block(82, 0, 4, 2, 5);

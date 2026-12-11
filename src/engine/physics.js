@@ -1,10 +1,4 @@
-import {
-  BASE_SPEED,
-  CEILING_Y,
-  GROUND_Y,
-  MODES,
-  SPEED_MULTIPLIERS,
-} from '../game/entities.js';
+import { BASE_SPEED, CEILING_Y, GROUND_Y, MODES, SPEED_MULTIPLIERS } from '../game/entities.js';
 
 /**
  * Fixed-timestep Geometry Dash physics & collision engine.
@@ -213,7 +207,11 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
         player.y = obj.y - player.h;
         player.vy = 0;
         player.grounded = true;
-      } else if (player.mode === MODES.SHIP && prevTop >= obj.y + obj.h - lipTolerance && player.vy < 0) {
+      } else if (
+        player.mode === MODES.SHIP &&
+        prevTop >= obj.y + obj.h - lipTolerance &&
+        player.vy < 0
+      ) {
         // Ship can gently bonk underside of ceilings
         player.y = obj.y + obj.h;
         player.vy = 0;
@@ -229,7 +227,11 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
         player.y = obj.y + obj.h;
         player.vy = 0;
         player.grounded = true;
-      } else if (player.mode === MODES.SHIP && prevBottom <= obj.y + lipTolerance && player.vy > 0) {
+      } else if (
+        player.mode === MODES.SHIP &&
+        prevBottom <= obj.y + lipTolerance &&
+        player.vy > 0
+      ) {
         player.y = obj.y - player.h;
         player.vy = 0;
       } else {
@@ -249,7 +251,10 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
     if (objRight < minX || objLeft > maxX) continue;
 
     if (obj.kind === 'pad') {
-      if (!obj.triggered && rectOverlap(player.x, player.y, player.w, player.h, obj.x, obj.y, obj.w, obj.h)) {
+      if (
+        !obj.triggered &&
+        rectOverlap(player.x, player.y, player.w, player.h, obj.x, obj.y, obj.w, obj.h)
+      ) {
         obj.triggered = true;
         const launch = obj.variant === 'pink' ? PAD_PINK_VEL : PAD_YELLOW_VEL;
         player.vy = -launch * player.gravityDir;
@@ -258,7 +263,10 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
         events.padHit = obj;
       }
     } else if (obj.kind === 'portal') {
-      if (!obj.triggered && rectOverlap(player.x, player.y, player.w, player.h, obj.x, obj.y, obj.w, obj.h)) {
+      if (
+        !obj.triggered &&
+        rectOverlap(player.x, player.y, player.w, player.h, obj.x, obj.y, obj.w, obj.h)
+      ) {
         obj.triggered = true;
         if (obj.portalType === 'mode') {
           player.mode = obj.value;

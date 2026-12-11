@@ -125,7 +125,12 @@ export class AudioManager {
     if (!this._sourceLoaded) {
       await this.loadSoundtrack();
     }
-    if (!this.audioSync.isMusicMuted() && this.musicEnabled && this.player && !this.player.playing) {
+    if (
+      !this.audioSync.isMusicMuted() &&
+      this.musicEnabled &&
+      this.player &&
+      !this.player.playing
+    ) {
       try {
         await this.player.play();
       } catch (err) {
@@ -176,7 +181,10 @@ export class AudioManager {
     const targetCutoff = Math.min(4600, 1200 + speedNorm * 1800 + progress * 900);
     const targetEnergy = Math.min(0.92, 0.36 + speedNorm * 0.36 + progress * 0.18);
     const targetSpace = mode === 'ship' ? 0.48 : isInverted ? 0.42 : 0.22 + progress * 0.12;
-    const targetTension = Math.max(0.14, Math.min(0.84, 0.18 + speedNorm * 0.35 + (mode === 'wave' ? 0.22 : 0)));
+    const targetTension = Math.max(
+      0.14,
+      Math.min(0.84, 0.18 + speedNorm * 0.35 + (mode === 'wave' ? 0.22 : 0))
+    );
 
     // Altitude -> D-minor scale degree shift (higher = brighter pitch)
     const clampedY = Math.max(0, Math.min(1, yNorm));

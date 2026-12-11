@@ -83,11 +83,7 @@ function isPathContinuous(keyframes) {
       b.canvas[1] - a.canvas[1],
       b.canvas[2] - a.canvas[2]
     );
-    const dText = Math.hypot(
-      b.text[0] - a.text[0],
-      b.text[1] - a.text[1],
-      b.text[2] - a.text[2]
-    );
+    const dText = Math.hypot(b.text[0] - a.text[0], b.text[1] - a.text[1], b.text[2] - a.text[2]);
     if (dCanvas > MAX_SMOOTH_KEYFRAME_STEP || dText > MAX_SMOOTH_KEYFRAME_STEP) {
       return false;
     }
@@ -369,7 +365,8 @@ export class ChromaticGraph {
     }
 
     const isLight = basePalette.canvas.L > 0.55;
-    const dangerNode = this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
+    const dangerNode =
+      this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
     const highEnergyNode = this.nodes.get(isLight ? 'powerUp' : 'synthwave') || dangerNode;
 
     const wDanger = this.dangerWeight * 0.48;
@@ -381,13 +378,36 @@ export class ChromaticGraph {
       if (wEnergy > 0.005) blended = lerpOklch(blended, highEnergyNode.tokens[key], wEnergy);
 
       if (this.portalFlash > 0.01 && (key === 'portal' || key === 'accent' || key === 'brand')) {
-        blended = tweakOklab(blended, this.portalFlash * (isLight ? -0.05 : 0.07), 1 + this.portalFlash * 0.14, this.portalFlash * 22);
-      } else if (this.prismFlash > 0.01 && (key === 'accent' || key === 'player' || key === 'trail')) {
-        blended = tweakOklab(blended, this.prismFlash * (isLight ? -0.05 : 0.07), 1 + this.prismFlash * 0.14, this.prismFlash * 26);
+        blended = tweakOklab(
+          blended,
+          this.portalFlash * (isLight ? -0.05 : 0.07),
+          1 + this.portalFlash * 0.14,
+          this.portalFlash * 22
+        );
+      } else if (
+        this.prismFlash > 0.01 &&
+        (key === 'accent' || key === 'player' || key === 'trail')
+      ) {
+        blended = tweakOklab(
+          blended,
+          this.prismFlash * (isLight ? -0.05 : 0.07),
+          1 + this.prismFlash * 0.14,
+          this.prismFlash * 26
+        );
       } else if (this.padFlash > 0.01 && (key === 'pad' || key === 'trail')) {
-        blended = tweakOklab(blended, this.padFlash * (isLight ? -0.04 : 0.06), 1 + this.padFlash * 0.12, 0);
+        blended = tweakOklab(
+          blended,
+          this.padFlash * (isLight ? -0.04 : 0.06),
+          1 + this.padFlash * 0.12,
+          0
+        );
       } else if (this.crashFlash > 0.01 && (key === 'danger' || key === 'border')) {
-        blended = tweakOklab(blended, this.crashFlash * (isLight ? -0.05 : 0.07), 1 + this.crashFlash * 0.15, -this.crashFlash * 14);
+        blended = tweakOklab(
+          blended,
+          this.crashFlash * (isLight ? -0.05 : 0.07),
+          1 + this.crashFlash * 0.15,
+          -this.crashFlash * 14
+        );
       }
 
       this.current[key] = blended;

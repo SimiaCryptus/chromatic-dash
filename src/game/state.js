@@ -219,7 +219,13 @@ export class GameState {
     if (!this.practiceMode || this.phase !== 'playing' || !this.player.alive) return false;
     const cp = createCheckpoint(this.player, this.progress);
     this.checkpoints.push(cp);
-    this.effects.spawnRing(cp.x + this.player.w * 0.5, cp.y + this.player.h * 0.5, 'success', 48, 0.32);
+    this.effects.spawnRing(
+      cp.x + this.player.w * 0.5,
+      cp.y + this.player.h * 0.5,
+      'success',
+      48,
+      0.32
+    );
     this.audio?.sfx?.playCheckpoint();
     return true;
   }
@@ -296,7 +302,10 @@ export class GameState {
     // Auto-checkpoint in Practice Mode every 3.5s when grounded
     if (this.practiceMode && this.player.alive) {
       this._autoCheckpointTimer += dt;
-      if (this._autoCheckpointTimer >= 3.5 && (this.player.grounded || this.player.mode === MODES.SHIP || this.player.mode === MODES.WAVE)) {
+      if (
+        this._autoCheckpointTimer >= 3.5 &&
+        (this.player.grounded || this.player.mode === MODES.SHIP || this.player.mode === MODES.WAVE)
+      ) {
         this._autoCheckpointTimer = 0;
         this.placeCheckpoint();
       }
@@ -305,18 +314,42 @@ export class GameState {
     // Handle physics events
     if (events.jumped) {
       const footY = this.player.gravityDir === 1 ? this.player.y + this.player.h : this.player.y;
-      this.effects.spawnDust(this.player.x + this.player.w * 0.5, footY, 'trail', 6, this.player.gravityDir);
+      this.effects.spawnDust(
+        this.player.x + this.player.w * 0.5,
+        footY,
+        'trail',
+        6,
+        this.player.gravityDir
+      );
       this.audio?.sfx?.playJump({ mode: this.player.mode, gravityDir: this.player.gravityDir });
     }
 
     if (events.landed) {
       const footY = this.player.gravityDir === 1 ? this.player.y + this.player.h : this.player.y;
-      this.effects.spawnDust(this.player.x + this.player.w * 0.5, footY, 'brand', 5, this.player.gravityDir);
+      this.effects.spawnDust(
+        this.player.x + this.player.w * 0.5,
+        footY,
+        'brand',
+        5,
+        this.player.gravityDir
+      );
     }
 
     if (events.padHit) {
-      this.effects.spawnRing(events.padHit.x + events.padHit.w * 0.5, events.padHit.y, 'pad', 62, 0.32);
-      this.effects.spawnBurst(events.padHit.x + events.padHit.w * 0.5, events.padHit.y, 'pad', 10, 220);
+      this.effects.spawnRing(
+        events.padHit.x + events.padHit.w * 0.5,
+        events.padHit.y,
+        'pad',
+        62,
+        0.32
+      );
+      this.effects.spawnBurst(
+        events.padHit.x + events.padHit.w * 0.5,
+        events.padHit.y,
+        'pad',
+        10,
+        220
+      );
       this.colorGraph?.triggerPadPulse();
       this.audio?.sfx?.playPad(events.padHit.variant);
     }
@@ -347,7 +380,10 @@ export class GameState {
     }
 
     if (events.died) {
-      this.effects.spawnCrash(this.player.x + this.player.w * 0.5, this.player.y + this.player.h * 0.5);
+      this.effects.spawnCrash(
+        this.player.x + this.player.w * 0.5,
+        this.player.y + this.player.h * 0.5
+      );
       this.colorGraph?.triggerCrashFlash();
       this.audio?.sfx?.playCrash();
       this.phase = 'dying';
@@ -364,7 +400,13 @@ export class GameState {
         bestMap[String(this.levelId)] = 1;
         this._saveBestMap(this.classicMode);
       }
-      this.effects.spawnBurst(this.player.x + this.player.w * 0.5, this.player.y + this.player.h * 0.5, 'success', 28, 360);
+      this.effects.spawnBurst(
+        this.player.x + this.player.w * 0.5,
+        this.player.y + this.player.h * 0.5,
+        'success',
+        28,
+        360
+      );
       this.colorGraph?.triggerPrismShift();
       this.audio?.sfx?.playLevelComplete();
       this.phase = 'levelClear';

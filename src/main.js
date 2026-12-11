@@ -441,11 +441,7 @@ window.addEventListener('keydown', async (e) => {
   if (helpModal && !helpModal.hidden) return;
 
   if (e.key === 'Enter') {
-    if (
-      active?.tagName === 'BUTTON' &&
-      !active.hidden &&
-      active.offsetParent !== null
-    ) {
+    if (active?.tagName === 'BUTTON' && !active.hidden && active.offsetParent !== null) {
       return;
     }
     if (game.phase === 'title' || game.phase === 'paused' || game.phase === 'levelClear') {
