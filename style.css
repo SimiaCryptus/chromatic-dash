@@ -135,6 +135,18 @@ body {
   font-weight: 700;
 }
 
+.difficulty-select {
+  appearance: auto;
+  max-width: 158px;
+  padding-right: 8px;
+}
+
+.difficulty-select option,
+.difficulty-select optgroup {
+  background: var(--color-surface-1);
+  color: var(--color-text);
+}
+
 .btn-subtle[aria-pressed='true'] {
   border-color: var(--color-brand);
   color: var(--color-brand);
@@ -268,6 +280,11 @@ body {
   background: var(--color-surface-1);
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
+}
+
+.pill-difficulty {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
 }
 
 .pill-classic {
@@ -575,6 +592,7 @@ tartlet-player {
 }
 
 button:focus-visible,
+select:focus-visible,
 summary:focus-visible,
 input:focus-visible,
 [tabindex]:focus-visible {

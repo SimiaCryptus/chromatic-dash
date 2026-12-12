@@ -38,7 +38,23 @@ function rectOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
  * Advance player physics by one fixed timestep `dt`.
  * Returns an events object so GameState can fire SFX, particles, and ChromaticGraph shifts.
  */
-export function stepPhysics(player, levelObjects, input, dt, { classicMode = false } = {}) {
+export function stepPhysics(
+  player,
+  levelObjects,
+  input,
+  dt,
+  { classicMode = false, difficulty = null } = {}
+) {
+  const coyoteTime = difficulty?.coyoteTime ?? COYOTE_TIME;
+  const jumpBufferTime = difficulty?.jumpBufferTime ?? JUMP_BUFFER_TIME;
+  const lipTolerance = difficulty?.lipTolerance ?? 16;
+  const spikeInsetXFrac = difficulty?.spikeInsetX ?? 0.28;
+  const spikeInsetTipFrac = difficulty?.spikeInsetTip ?? 0.34;
+  const spikeInsetBaseFrac = difficulty?.spikeInsetBase ?? 0.16;
+  const playerHazardInset = difficulty?.playerHazardInset ?? 4;
+  const sawHitboxScale = difficulty?.sawHitboxScale ?? 0.78;
+  const orbReachFactor = difficulty?.orbReachFactor ?? 0.62;
+
   const events = {
     jumped: false,
     landed: false,
@@ -65,13 +81,13 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
   if (player.squash > 0) player.squash = Math.max(0, player.squash - dt * 5.5);
 
   if (input.justPressed) {
-    player.jumpBuffer = JUMP_BUFFER_TIME;
+    player.jumpBuffer = jumpBufferTime;
   } else if (player.jumpBuffer > 0) {
     player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
   }
 
   if (player.grounded) {
-    player.coyoteTimer = COYOTE_TIME;
+    player.coyoteTimer = coyoteTime;
   } else if (player.coyoteTimer > 0) {
     player.coyoteTimer = Math.max(0, player.coyoteTimer - dt);
   }
@@ -89,7 +105,7 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
       const cx = player.x + player.w * 0.5;
       const cy = player.y + player.h * 0.5;
       const dist = Math.hypot(cx - obj.x, cy - obj.y);
-      if (dist <= obj.r + player.w * 0.62) {
+      if (dist <= obj.r + player.w * orbReachFactor) {
         obj.triggered = true;
         player.jumpBuffer = 0;
         player.orbCooldown = 0.14;
@@ -199,7 +215,6 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
 
     const prevBottom = prevY + player.h;
     const prevTop = prevY;
-    const lipTolerance = 16;
 
     if (player.gravityDir === 1) {
       // Landing on top of block
@@ -297,15 +312,26 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
         }
       }
     } else if (obj.kind === 'spike') {
-      // Forgiving inner triangle hitbox (classic Geometry Dash feel)
-      const insetX = obj.w * 0.28;
-      const insetTop = obj.inverted ? obj.h * 0.16 : obj.h * 0.34;
-      const insetBot = obj.inverted ? obj.h * 0.34 : obj.h * 0.16;
+      // Forgiving inner triangle hitbox (classic Geometry Dash feel, calibrated by difficulty)
+      const insetX = obj.w * spikeInsetXFrac;
+      const insetTop = obj.inverted ? obj.h * spikeInsetBaseFrac : obj.h * spikeInsetTipFrac;
+      const insetBot = obj.inverted ? obj.h * spikeInsetTipFrac : obj.h * spikeInsetBaseFrac;
       const hx = obj.x + insetX;
       const hy = obj.y + insetTop;
       const hw = obj.w - insetX * 2;
       const hh = obj.h - insetTop - insetBot;
-      if (rectOverlap(player.x + 4, player.y + 4, player.w - 8, player.h - 8, hx, hy, hw, hh)) {
+      if (
+        rectOverlap(
+          player.x + playerHazardInset,
+          player.y + playerHazardInset,
+          player.w - playerHazardInset * 2,
+          player.h - playerHazardInset * 2,
+          hx,
+          hy,
+          hw,
+          hh
+        )
+      ) {
         events.died = true;
         player.alive = false;
         return events;
@@ -313,7 +339,7 @@ export function stepPhysics(player, levelObjects, input, dt, { classicMode = fal
     } else if (obj.kind === 'saw') {
       const cx = player.x + player.w * 0.5;
       const cy = player.y + player.h * 0.5;
-      if (Math.hypot(cx - obj.x, cy - obj.y) <= obj.r * 0.78 + player.w * 0.38) {
+      if (Math.hypot(cx - obj.x, cy - obj.y) <= obj.r * sawHitboxScale + player.w * 0.38) {
         events.died = true;
         player.alive = false;
         return events;

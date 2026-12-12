@@ -7,6 +7,8 @@ import { GameRenderer } from './render/renderer.js';
 import { GameState } from './game/state.js';
 import { LEVELS } from './game/levels.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { DEFAULT_DIFFICULTY, createDifficultySync, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
 const canvas = document.getElementById('game-canvas');
 const tartletPlayer = document.getElementById('soundtrack-player');
@@ -17,6 +19,7 @@ const progressEl = document.getElementById('hud-progress');
 const bestEl = document.getElementById('hud-best');
 const attemptEl = document.getElementById('hud-attempt');
 const coinsEl = document.getElementById('hud-coins');
+const pillDifficulty = document.getElementById('pill-difficulty');
 const pillClassic = document.getElementById('pill-classic');
 const pillMode = document.getElementById('pill-mode');
 const pillGravity = document.getElementById('pill-gravity');
@@ -35,6 +38,7 @@ const modeDesc = document.getElementById('mode-desc');
 const levelPicker = document.getElementById('level-picker');
 const primaryBtn = document.getElementById('btn-primary');
 const secondaryBtn = document.getElementById('btn-secondary');
+const difficultySelect = document.getElementById('difficulty-select');
 const practiceBtn = document.getElementById('btn-practice');
 const pauseBtn = document.getElementById('btn-pause');
 const muteBtn = document.getElementById('btn-mute');
@@ -70,6 +74,11 @@ const urlSettings = createUrlSettings({
       default: false,
       parse: parsers.bool,
       serialize: (v) => (v ? '1' : null),
+    },
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
     },
   },
 });
@@ -109,6 +118,38 @@ game.effects.reducedMotion = motionMedia.matches;
 motionMedia.addEventListener('change', (e) => {
   game.effects.reducedMotion = e.matches;
 });
+
+function syncDifficultyUi(info) {
+  if (difficultySelect && difficultySelect.value !== info.id) {
+    difficultySelect.value = info.id;
+  }
+  if (pillDifficulty) {
+    pillDifficulty.textContent = info.shortLabel;
+    pillDifficulty.title = `${info.label} — ${info.description}`;
+  }
+  if (pillSpeed) {
+    pillSpeed.textContent = `${game.getEffectiveSpeedLabel()} SPEED`;
+  }
+}
+
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    game.setDifficulty(info.id);
+    syncDifficultyUi(info);
+    if (booted && (source === 'game' || source === 'bar' || source === 'storage')) {
+      urlSettings.write({ difficulty: info.id });
+    }
+  },
+});
+
+if (difficultySelect) {
+  difficultySync.populateSelect(difficultySelect);
+  difficultySelect.addEventListener('change', (e) => {
+    difficultySelect.blur();
+    difficultySync.set(e.target.value);
+  });
+}
+syncDifficultyUi(difficultySync.getInfo());
 
 // Preload soundtrack text (playback remains locked until user gesture)
 audio.loadSoundtrack('./audio/soundtrack.tartlet');
@@ -523,7 +564,7 @@ function updateHud(dt) {
 
   pillMode.textContent = game.getModeLabel();
   pillGravity.textContent = game.getGravityLabel();
-  pillSpeed.textContent = `${game.player.speedLabel} SPEED`;
+  pillSpeed.textContent = `${game.getEffectiveSpeedLabel()} SPEED`;
   pillSpectrum.textContent = colorGraph.getStatusLabel();
 }
 
@@ -569,6 +610,9 @@ urlSettings.onNavigate((next) => {
   if (game.levelId !== next.level) {
     game.loadLevel(next.level, 'title');
   }
+  if (next.difficulty && next.difficulty !== difficultySync.get()) {
+    difficultySync.set(next.difficulty);
+  }
 });
 
 syncOverlay(game);
@@ -584,5 +628,7 @@ window.__chromaticDash = {
   audio,
   audioSync: audio.audioSync,
   themeSync,
+  difficultySync,
+  getDifficultyConfig,
   urlSettings,
 };

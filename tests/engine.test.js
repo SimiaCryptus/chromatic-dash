@@ -15,6 +15,8 @@ import {
 } from '../src/game/entities.js';
 import { LEVELS, instantiateLevel } from '../src/game/levels.js';
 import { stepPhysics } from '../src/engine/physics.js';
+import { DIFFICULTY_LEVELS } from '../src/difficultySync.js';
+import { getDifficultyConfig } from '../src/difficultyConfig.js';
 
 describe('OKLab color math', () => {
   it('parses, interpolates, and formats OKLab strings', () => {
@@ -166,5 +168,76 @@ describe('stepPhysics', () => {
     stepPhysics(player, [], { holding: false, justPressed: false }, 1 / 60, { classicMode: true });
     assert.equal(player.mode, MODES.CUBE);
     assert.equal(player.gravityDir, 1);
+  });
+});
+
+describe('11-level difficulty calibration', () => {
+  it('produces valid, monotonic configs across all 11 levels anchored at grade-10 Normal', () => {
+    assert.equal(DIFFICULTY_LEVELS.length, 11);
+    const configs = DIFFICULTY_LEVELS.map((lvl) => getDifficultyConfig(lvl.id));
+
+    for (const cfg of configs) {
+      for (const [key, val] of Object.entries(cfg)) {
+        if (typeof val === 'number') {
+          assert.ok(Number.isFinite(val), `${cfg.id}.${key} should be finite`);
+        }
+      }
+    }
+
+    // Exact Normal baseline at grade-10
+    const normal = getDifficultyConfig('grade-10');
+    assert.equal(normal.timeScale, 1.0);
+    assert.equal(normal.coyoteTime, 0.07);
+    assert.equal(normal.jumpBufferTime, 0.11);
+    assert.equal(normal.lipTolerance, 16);
+    assert.equal(normal.spikeInsetX, 0.28);
+    assert.equal(normal.spikeInsetTip, 0.34);
+    assert.equal(normal.spikeInsetBase, 0.16);
+    assert.equal(normal.playerHazardInset, 4);
+    assert.equal(normal.sawHitboxScale, 0.78);
+    assert.equal(normal.orbReachFactor, 0.62);
+    assert.equal(normal.autoCheckpointInterval, 3.5);
+
+    // Monotonic progression from grade-3 (index 0) -> insane (index 10)
+    for (let i = 1; i < configs.length; i++) {
+      const prev = configs[i - 1];
+      const curr = configs[i];
+      assert.ok(curr.timeScale > prev.timeScale, 'timeScale increases');
+      assert.ok(curr.coyoteTime < prev.coyoteTime, 'coyoteTime decreases');
+      assert.ok(curr.jumpBufferTime < prev.jumpBufferTime, 'jumpBufferTime decreases');
+      assert.ok(curr.lipTolerance <= prev.lipTolerance, 'lipTolerance decreases or stays');
+      assert.ok(curr.spikeInsetX < prev.spikeInsetX, 'spikeInsetX decreases');
+      assert.ok(curr.spikeInsetTip < prev.spikeInsetTip, 'spikeInsetTip decreases');
+      assert.ok(curr.spikeInsetBase < prev.spikeInsetBase, 'spikeInsetBase decreases');
+      assert.ok(curr.playerHazardInset <= prev.playerHazardInset, 'playerHazardInset decreases');
+      assert.ok(curr.sawHitboxScale > prev.sawHitboxScale, 'sawHitboxScale increases');
+      assert.ok(curr.orbReachFactor < prev.orbReachFactor, 'orbReachFactor decreases');
+      assert.ok(
+        curr.autoCheckpointInterval > prev.autoCheckpointInterval,
+        'autoCheckpointInterval increases'
+      );
+    }
+  });
+
+  it('applies calibrated hitbox forgiveness and preserves jump arc geometry', () => {
+    const g3 = getDifficultyConfig('grade-3');
+    const insane = getDifficultyConfig('insane');
+
+    // Grazing a spike edge is forgiven on Grade 3 but fatal on Insane
+    const spike = { kind: 'spike', x: 140, y: GROUND_Y - TILE, w: TILE, h: TILE, inverted: false };
+    const pG3 = createPlayer(112);
+    const evG3 = stepPhysics(pG3, [spike], { holding: false, justPressed: false }, 1 / 120, {
+      difficulty: g3,
+    });
+    const pInsane = createPlayer(112);
+    const evInsane = stepPhysics(
+      pInsane,
+      [spike],
+      { holding: false, justPressed: false },
+      1 / 120,
+      { difficulty: insane }
+    );
+    assert.equal(evG3.died, false);
+    assert.equal(evInsane.died, true);
   });
 });

@@ -11,6 +11,8 @@ import {
 import { LEVELS, instantiateLevel } from './levels.js';
 import { stepPhysics } from '../engine/physics.js';
 import { EffectsManager } from '../render/effects.js';
+import { DEFAULT_DIFFICULTY } from '../difficultySync.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 
 const STORAGE_BEST_KEY = 'chromatic-dash-best-v1';
 const STORAGE_BEST_CLASSIC_KEY = 'chromatic-dash-best-classic-v1';
@@ -40,6 +42,8 @@ export class GameState {
 
     this.classicMode = false;
     this.practiceMode = false;
+    this.difficultyId = DEFAULT_DIFFICULTY;
+    this.difficultyConfig = getDifficultyConfig(DEFAULT_DIFFICULTY);
     this.checkpoints = [];
     this._autoCheckpointTimer = 0;
 
@@ -90,6 +94,22 @@ export class GameState {
 
   getGravityLabel() {
     return this.player.gravityDir === 1 ? 'NORMAL G' : 'INVERTED G';
+  }
+
+  getEffectiveSpeedLabel() {
+    const scale = this.difficultyConfig?.timeScale ?? 1.0;
+    if (Math.abs(scale - 1.0) < 1e-4) {
+      return this.player.speedLabel;
+    }
+    const effective = this.player.speedMult * scale;
+    return `${Number(effective.toFixed(2))}×`;
+  }
+
+  setDifficulty(levelOrId) {
+    const cfg = getDifficultyConfig(levelOrId);
+    this.difficultyId = cfg.id;
+    this.difficultyConfig = cfg;
+    return cfg;
   }
 
   loadLevel(levelId = 1, nextPhase = 'playing') {
@@ -276,9 +296,11 @@ export class GameState {
       return;
     }
 
-    // Active 'playing' tick
-    const events = stepPhysics(this.player, this.objects, this.input, dt, {
+    // Active 'playing' tick (timeScale preserves exact jump arc geometry across all 11 difficulties)
+    const timeScale = this.difficultyConfig?.timeScale ?? 1.0;
+    const events = stepPhysics(this.player, this.objects, this.input, dt * timeScale, {
       classicMode: this.classicMode,
+      difficulty: this.difficultyConfig,
     });
     this.input.justPressed = false;
 
@@ -299,11 +321,12 @@ export class GameState {
       }
     }
 
-    // Auto-checkpoint in Practice Mode every 3.5s when grounded
+    // Auto-checkpoint in Practice Mode at difficulty-calibrated cadence when grounded
+    const autoCpInterval = this.difficultyConfig?.autoCheckpointInterval ?? 3.5;
     if (this.practiceMode && this.player.alive) {
       this._autoCheckpointTimer += dt;
       if (
-        this._autoCheckpointTimer >= 3.5 &&
+        this._autoCheckpointTimer >= autoCpInterval &&
         (this.player.grounded || this.player.mode === MODES.SHIP || this.player.mode === MODES.WAVE)
       ) {
         this._autoCheckpointTimer = 0;

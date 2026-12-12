@@ -391,4 +391,53 @@ test.describe('Chromatic Dash E2E Suite', () => {
     expect(report.portalJump).toBeLessThan(0.01);
     expect(pageErrors).toEqual([]);
   });
+
+  test('11-level difficulty sync works via selector, ?difficulty= URL, and cognotik:difficultychange', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+
+    // 1. Clean boot defaults to grade-10 (Normal)
+    await page.goto('/');
+    await expect(page.locator('#difficulty-select')).toHaveValue('grade-10');
+    await expect(page.locator('#difficulty-select option')).toHaveCount(11);
+    await expect(page.locator('#pill-difficulty')).toHaveText('Normal');
+
+    // 2. Selecting Very Hard in-game persists cognotik:difficulty and updates URL
+    await page.locator('#difficulty-select').selectOption('very-hard');
+    await expect(page.locator('#pill-difficulty')).toHaveText('V. Hard');
+    const storedAfterSelect = await page.evaluate(() =>
+      localStorage.getItem('cognotik:difficulty')
+    );
+    expect(storedAfterSelect).toBe('very-hard');
+    expect(page.url()).toContain('difficulty=very-hard');
+
+    // 3. External cognotik:difficultychange (from game-bar) updates selector, HUD, and GameState
+    await page.evaluate(() => {
+      document.dispatchEvent(
+        new CustomEvent('cognotik:difficultychange', {
+          detail: { id: 'grade-4', source: 'bar' },
+        })
+      );
+    });
+    await expect(page.locator('#difficulty-select')).toHaveValue('grade-4');
+    await expect(page.locator('#pill-difficulty')).toHaveText('G4');
+    const gameTimeScale = await page.evaluate(
+      () => window.__chromaticDash.game.difficultyConfig.timeScale
+    );
+    expect(gameTimeScale).toBeLessThan(0.8);
+
+    // 4. Direct ?difficulty=grade-3 URL boots into Grade 3
+    await page.goto('/?difficulty=grade-3');
+    await expect(page.locator('#difficulty-select')).toHaveValue('grade-3');
+    await expect(page.locator('#pill-difficulty')).toHaveText('G3');
+
+    // 5. Returning to grade-10 omits ?difficulty= from URL
+    await page.locator('#difficulty-select').selectOption('grade-10');
+    expect(page.url()).not.toContain('difficulty=');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
 });

@@ -45,6 +45,12 @@
       </div>
 
       <div class="controls-bar">
+        <select
+          id="difficulty-select"
+          class="btn-subtle difficulty-select"
+          aria-label="Difficulty"
+          title="Difficulty (Grade 3 – Insane)"
+        ></select>
         <button id="btn-practice" type="button" class="btn-subtle" aria-pressed="false">
           Practice: Off
         </button>
@@ -79,6 +85,7 @@
 
     <main class="arena-shell">
       <div class="rule-strip">
+        <span id="pill-difficulty" class="rule-pill pill-difficulty">Normal</span>
         <span id="pill-classic" class="rule-pill pill-classic" hidden>CLASSIC</span>
         <span id="pill-mode" class="rule-pill pill-portal">CUBE</span>
         <span id="pill-gravity" class="rule-pill pill-pad">NORMAL G</span>
