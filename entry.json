@@ -1,6 +1,9 @@
 {
   "id": "chromatic-dash",
   "title": "Chromatic Dash",
+  "tags": [
+    "Arcade & Rhythm"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
