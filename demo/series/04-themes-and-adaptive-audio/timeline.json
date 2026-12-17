@@ -3,8 +3,8 @@
   "slug": "04-themes-and-adaptive-audio",
   "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-17T03:56:41.207Z",
-  "clockOriginEpochMs": 1797479709488,
+  "generatedAt": "2026-12-17T13:34:38.482Z",
+  "clockOriginEpochMs": 1797514386720,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 84800,
-    "rawVideoDurationMs": 84280
+    "durationMs": 85040,
+    "rawVideoDurationMs": 84520
   },
   "segments": {
     "introSplash": {
-      "startMs": 4,
-      "endMs": 2506,
-      "durationMs": 2502,
+      "startMs": 3,
+      "endMs": 2494,
+      "durationMs": 2491,
       "label": "Perceptual Themes & Adaptive Synth"
     },
     "gameplay": {
-      "startMs": 2506,
-      "endMs": 79337,
-      "durationMs": 76831,
+      "startMs": 2494,
+      "endMs": 79624,
+      "durationMs": 77130,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 79337,
-      "endMs": 83286,
-      "durationMs": 3949,
+      "startMs": 79624,
+      "endMs": 83541,
+      "durationMs": 3917,
       "label": "Explore Chromatic Dash"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: ThemeCAD Spectrum picker, Lock Theme vs live drift, Tartlet Synth drawer, and Sound controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 83287,
-        "durationMs": 83349
+        "endMs": 83541,
+        "durationMs": 83610
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Perceptual Themes & Adaptive Synth",
-      "startMs": 4,
-      "endMs": 2506,
+      "startMs": 3,
+      "endMs": 2494,
       "box": {
-        "x": 167.2,
-        "y": 313.7,
-        "width": 1105.6,
-        "height": 403.5,
-        "normX": 0.1161,
-        "normY": 0.3137,
-        "normWidth": 0.7678,
-        "normHeight": 0.4035
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 4",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2502
+      "durationMs": 2491
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2801,
-      "endMs": 13521,
+      "startMs": 2828,
+      "endMs": 13548,
       "durationMs": 10720,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13978,
-      "endMs": 29178,
+      "startMs": 14009,
+      "endMs": 29209,
       "durationMs": 15200,
       "data": {
         "cueIndex": 2,
@@ -107,21 +107,21 @@
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 15079,
-      "endMs": 15573,
+      "startMs": 15120,
+      "endMs": 15621,
       "point": {
-        "x": 1180.1,
-        "y": 28.1,
-        "normX": 0.8195,
-        "normY": 0.0281
+        "x": 807.5,
+        "y": 73.4,
+        "normX": 0.5607,
+        "normY": 0.0734
       },
       "box": {
-        "x": 1136.3,
-        "y": 11,
+        "x": 763.7,
+        "y": 56.3,
         "width": 87.5,
         "height": 34.3,
-        "normX": 0.7891,
-        "normY": 0.011,
+        "normX": 0.5304,
+        "normY": 0.0563,
         "normWidth": 0.0608,
         "normHeight": 0.0343
       },
@@ -132,29 +132,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13978
+        "glideStartMs": 14009
       },
       "id": 4,
-      "durationMs": 494
+      "durationMs": 501
     },
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 16698,
-      "endMs": 17157,
+      "startMs": 16713,
+      "endMs": 17189,
       "point": {
-        "x": 1021.3,
-        "y": 75.8,
-        "normX": 0.7093,
-        "normY": 0.0758
+        "x": 648.7,
+        "y": 121,
+        "normX": 0.4505,
+        "normY": 0.121
       },
       "box": {
-        "x": 1014.8,
-        "y": 69.3,
+        "x": 642.2,
+        "y": 114.5,
         "width": 13,
         "height": 13,
-        "normX": 0.7048,
-        "normY": 0.0693,
+        "normX": 0.446,
+        "normY": 0.1145,
         "normWidth": 0.009,
         "normHeight": 0.013
       },
@@ -164,29 +164,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15580
+        "glideStartMs": 15631
       },
       "id": 5,
-      "durationMs": 459
+      "durationMs": 476
     },
     {
       "kind": "click",
       "label": "Quest Log",
-      "startMs": 18171,
-      "endMs": 18616,
+      "startMs": 18263,
+      "endMs": 18745,
       "point": {
-        "x": 1108.8,
-        "y": 260.8,
-        "normX": 0.77,
-        "normY": 0.2608
+        "x": 736.2,
+        "y": 306,
+        "normX": 0.5113,
+        "normY": 0.306
       },
       "box": {
-        "x": 1002.8,
-        "y": 247.3,
+        "x": 630.2,
+        "y": 292.5,
         "width": 212,
         "height": 27,
-        "normX": 0.6964,
-        "normY": 0.2473,
+        "normX": 0.4377,
+        "normY": 0.2925,
         "normWidth": 0.1472,
         "normHeight": 0.027
       },
@@ -197,16 +197,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17180
+        "glideStartMs": 17198
       },
       "id": 6,
-      "durationMs": 445
+      "durationMs": 482
     },
     {
       "kind": "screenshot",
       "label": "01-theme-quest-log",
-      "startMs": 29645,
-      "endMs": 29848,
+      "startMs": 29685,
+      "endMs": 29905,
       "data": {
         "slug": "01-theme-quest-log",
         "narrative": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
@@ -214,26 +214,26 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 203
+      "durationMs": 220
     },
     {
       "kind": "click",
       "label": "Jungle Biome",
-      "startMs": 30945,
-      "endMs": 31389,
+      "startMs": 31024,
+      "endMs": 31485,
       "point": {
-        "x": 1108.8,
-        "y": 231.8,
-        "normX": 0.77,
-        "normY": 0.2318
+        "x": 736.2,
+        "y": 277,
+        "normX": 0.5113,
+        "normY": 0.277
       },
       "box": {
-        "x": 1002.8,
-        "y": 218.3,
+        "x": 630.2,
+        "y": 263.5,
         "width": 212,
         "height": 27,
-        "normX": 0.6964,
-        "normY": 0.2183,
+        "normX": 0.4377,
+        "normY": 0.2635,
         "normWidth": 0.1472,
         "normHeight": 0.027
       },
@@ -244,16 +244,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29848
+        "glideStartMs": 29905
       },
       "id": 8,
-      "durationMs": 444
+      "durationMs": 461
     },
     {
       "kind": "screenshot",
       "label": "02-theme-jungle-biome",
-      "startMs": 32307,
-      "endMs": 32475,
+      "startMs": 32411,
+      "endMs": 32631,
       "data": {
         "slug": "02-theme-jungle-biome",
         "narrative": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
@@ -261,13 +261,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 168
+      "durationMs": 220
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 32476,
-      "endMs": 44316,
+      "startMs": 32631,
+      "endMs": 44471,
       "durationMs": 11840,
       "data": {
         "cueIndex": 3,
@@ -280,21 +280,21 @@
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 33572,
-      "endMs": 34028,
+      "startMs": 33691,
+      "endMs": 34138,
       "point": {
-        "x": 1021.3,
-        "y": 75.8,
-        "normX": 0.7093,
-        "normY": 0.0758
+        "x": 648.7,
+        "y": 121,
+        "normX": 0.4505,
+        "normY": 0.121
       },
       "box": {
-        "x": 1014.8,
-        "y": 69.3,
+        "x": 642.2,
+        "y": 114.5,
         "width": 13,
         "height": 13,
-        "normX": 0.7048,
-        "normY": 0.0693,
+        "normX": 0.446,
+        "normY": 0.1145,
         "normWidth": 0.009,
         "normHeight": 0.013
       },
@@ -304,29 +304,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32476
+        "glideStartMs": 32631
       },
       "id": 11,
-      "durationMs": 456
+      "durationMs": 447
     },
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 35159,
-      "endMs": 35618,
+      "startMs": 35264,
+      "endMs": 35734,
       "point": {
-        "x": 1180.1,
-        "y": 28.1,
-        "normX": 0.8195,
-        "normY": 0.0281
+        "x": 807.5,
+        "y": 73.4,
+        "normX": 0.5607,
+        "normY": 0.0734
       },
       "box": {
-        "x": 1136.3,
-        "y": 11,
+        "x": 763.7,
+        "y": 56.3,
         "width": 87.5,
         "height": 34.3,
-        "normX": 0.7891,
-        "normY": 0.011,
+        "normX": 0.5304,
+        "normY": 0.0563,
         "normWidth": 0.0608,
         "normHeight": 0.0343
       },
@@ -337,29 +337,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34035
+        "glideStartMs": 34150
       },
       "id": 12,
-      "durationMs": 459
+      "durationMs": 470
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 36697,
-      "endMs": 37155,
+      "startMs": 36787,
+      "endMs": 37254,
       "point": {
         "x": 720,
-        "y": 575.2,
+        "y": 619.5,
         "normX": 0.5,
-        "normY": 0.5752
+        "normY": 0.6195
       },
       "box": {
         "x": 656.9,
-        "y": 555.2,
+        "y": 599.5,
         "width": 126.3,
         "height": 40,
         "normX": 0.4562,
-        "normY": 0.5552,
+        "normY": 0.5995,
         "normWidth": 0.0877,
         "normHeight": 0.04
       },
@@ -371,16 +371,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35618
+        "glideStartMs": 35734
       },
       "id": 13,
-      "durationMs": 458
+      "durationMs": 467
     },
     {
       "kind": "screenshot",
       "label": "03-live-chromatic-drift",
-      "startMs": 44812,
-      "endMs": 44984,
+      "startMs": 44985,
+      "endMs": 45179,
       "data": {
         "slug": "03-live-chromatic-drift",
         "narrative": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
@@ -388,13 +388,13 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 172
+      "durationMs": 194
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 44984,
-      "endMs": 57224,
+      "startMs": 45179,
+      "endMs": 57419,
       "durationMs": 12240,
       "data": {
         "cueIndex": 4,
@@ -407,21 +407,21 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 45847,
-      "endMs": 46379,
+      "startMs": 46123,
+      "endMs": 46636,
       "point": {
-        "x": 1099.3,
-        "y": 28.1,
-        "normX": 0.7634,
-        "normY": 0.0281
+        "x": 726.7,
+        "y": 73.4,
+        "normX": 0.5046,
+        "normY": 0.0734
       },
       "box": {
-        "x": 1070.3,
-        "y": 13.6,
+        "x": 697.6,
+        "y": 58.9,
         "width": 58.1,
         "height": 29,
-        "normX": 0.7432,
-        "normY": 0.0136,
+        "normX": 0.4845,
+        "normY": 0.0589,
         "normWidth": 0.0403,
         "normHeight": 0.029
       },
@@ -433,16 +433,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44984
+        "glideStartMs": 45180
       },
       "id": 16,
-      "durationMs": 532
+      "durationMs": 513
     },
     {
       "kind": "screenshot",
       "label": "04-tartlet-synth-drawer",
-      "startMs": 57710,
-      "endMs": 57894,
+      "startMs": 57913,
+      "endMs": 58143,
       "data": {
         "slug": "04-tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
@@ -450,13 +450,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 184
+      "durationMs": 230
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 57894,
-      "endMs": 67654,
+      "startMs": 58143,
+      "endMs": 67903,
       "durationMs": 9760,
       "data": {
         "cueIndex": 5,
@@ -469,21 +469,21 @@
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 58774,
-      "endMs": 59251,
+      "startMs": 59082,
+      "endMs": 59594,
       "point": {
-        "x": 1018.4,
-        "y": 28.1,
-        "normX": 0.7072,
-        "normY": 0.0281
+        "x": 645.8,
+        "y": 73.4,
+        "normX": 0.4484,
+        "normY": 0.0734
       },
       "box": {
-        "x": 974.5,
-        "y": 13.6,
+        "x": 601.9,
+        "y": 58.9,
         "width": 87.7,
         "height": 29,
-        "normX": 0.6767,
-        "normY": 0.0136,
+        "normX": 0.418,
+        "normY": 0.0589,
         "normWidth": 0.0609,
         "normHeight": 0.029
       },
@@ -495,29 +495,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57894
+        "glideStartMs": 58143
       },
       "id": 19,
-      "durationMs": 477
+      "durationMs": 512
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 61054,
-      "endMs": 61507,
+      "startMs": 61443,
+      "endMs": 61939,
       "point": {
-        "x": 1018.5,
-        "y": 28.1,
-        "normX": 0.7073,
-        "normY": 0.0281
+        "x": 645.6,
+        "y": 73.4,
+        "normX": 0.4484,
+        "normY": 0.0734
       },
       "box": {
-        "x": 974.8,
-        "y": 13.6,
+        "x": 601.9,
+        "y": 58.9,
         "width": 87.5,
         "height": 29,
-        "normX": 0.6769,
-        "normY": 0.0136,
+        "normX": 0.418,
+        "normY": 0.0589,
         "normWidth": 0.0608,
         "normHeight": 0.029
       },
@@ -529,16 +529,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 60200
+        "glideStartMs": 60547
       },
       "id": 20,
-      "durationMs": 453
+      "durationMs": 496
     },
     {
       "kind": "screenshot",
       "label": "05-audio-controls",
-      "startMs": 68151,
-      "endMs": 68353,
+      "startMs": 68406,
+      "endMs": 68586,
       "data": {
         "slug": "05-audio-controls",
         "narrative": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
@@ -546,13 +546,13 @@
         "index": 5
       },
       "id": 21,
-      "durationMs": 202
+      "durationMs": 180
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 68357,
-      "endMs": 78837,
+      "startMs": 68629,
+      "endMs": 79109,
       "durationMs": 10480,
       "data": {
         "cueIndex": 6,
@@ -565,17 +565,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Dash",
-      "startMs": 79337,
-      "endMs": 83286,
+      "startMs": 79624,
+      "endMs": 83541,
       "box": {
-        "x": 166.1,
-        "y": 270.9,
-        "width": 1107.8,
-        "height": 484.4,
-        "normX": 0.1154,
-        "normY": 0.2709,
-        "normWidth": 0.7693,
-        "normHeight": 0.4844
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
       },
       "data": {
         "heading": "Explore Chromatic Dash",
@@ -583,18 +583,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "jungleBiome",
         "qrBox": {
-          "x": 950.2,
-          "y": 368.7,
-          "width": 254,
-          "height": 280.8,
-          "normX": 0.6599,
-          "normY": 0.3687,
-          "normWidth": 0.1764,
-          "normHeight": 0.2808
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 23,
-      "durationMs": 3949
+      "durationMs": 3917
     }
   ]
 }

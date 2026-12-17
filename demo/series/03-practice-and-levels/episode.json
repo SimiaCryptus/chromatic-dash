@@ -3,7 +3,7 @@
   "slug": "03-practice-and-levels",
   "title": "Episode 3 — Practice Mode & Six Escalating Levels",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-17T03:55:09.387Z",
+  "generatedAt": "2026-12-17T13:33:06.617Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 74.2,
+    "durationSec": 76,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -58,7 +58,7 @@
           "alt": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression."
         }
       ],
-      "durationMs": 72835
+      "durationMs": 74605
     }
   ]
 }

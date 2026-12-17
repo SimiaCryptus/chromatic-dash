@@ -3,8 +3,8 @@
   "slug": "01-core-rhythm-platforming",
   "title": "Episode 1 — One-Button Rhythm Platforming",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-17T03:52:23.900Z",
-  "clockOriginEpochMs": 1797479467711,
+  "generatedAt": "2026-12-17T13:30:19.501Z",
+  "clockOriginEpochMs": 1797514143227,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 70240,
-    "rawVideoDurationMs": 69720
+    "durationMs": 70440,
+    "rawVideoDurationMs": 69920
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2536,
-      "durationMs": 2527,
+      "startMs": 8,
+      "endMs": 2542,
+      "durationMs": 2534,
       "label": "One-Button Rhythm Platforming"
     },
     "gameplay": {
-      "startMs": 2536,
-      "endMs": 64845,
-      "durationMs": 62309,
+      "startMs": 2542,
+      "endMs": 65093,
+      "durationMs": 62551,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 64845,
-      "endMs": 68810,
-      "durationMs": 3965,
+      "startMs": 65093,
+      "endMs": 69052,
+      "durationMs": 3959,
       "label": "Explore Chromatic Dash"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Core one-button Cube jumps, pads, attempts, and pause",
         "status": "passed",
         "startMs": 0,
-        "endMs": 68812,
-        "durationMs": 68921
+        "endMs": 69053,
+        "durationMs": 69162
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "One-Button Rhythm Platforming",
-      "startMs": 9,
-      "endMs": 2536,
+      "startMs": 8,
+      "endMs": 2542,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2527
+      "durationMs": 2534
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2891,
-      "endMs": 10651,
+      "startMs": 3003,
+      "endMs": 10763,
       "durationMs": 7760,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "01-title-screen",
-      "startMs": 11150,
-      "endMs": 11329,
+      "startMs": 11236,
+      "endMs": 11433,
       "data": {
         "slug": "01-title-screen",
         "narrative": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 179
+      "durationMs": 197
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11329,
-      "endMs": 23729,
+      "startMs": 11433,
+      "endMs": 23833,
       "durationMs": 12400,
       "data": {
         "cueIndex": 2,
@@ -120,21 +120,21 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 12373,
-      "endMs": 12918,
+      "startMs": 12632,
+      "endMs": 13170,
       "point": {
         "x": 720,
-        "y": 575.2,
+        "y": 619.5,
         "normX": 0.5,
-        "normY": 0.5752
+        "normY": 0.6195
       },
       "box": {
         "x": 656.9,
-        "y": 555.2,
+        "y": 599.5,
         "width": 126.3,
         "height": 40,
         "normX": 0.4562,
-        "normY": 0.5552,
+        "normY": 0.5995,
         "normWidth": 0.0877,
         "normHeight": 0.04
       },
@@ -146,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11329
+        "glideStartMs": 11433
       },
       "id": 5,
-      "durationMs": 545
+      "durationMs": 538
     },
     {
       "kind": "screenshot",
       "label": "02-cube-jumps",
-      "startMs": 24259,
-      "endMs": 24430,
+      "startMs": 24335,
+      "endMs": 24579,
       "data": {
         "slug": "02-cube-jumps",
         "narrative": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
@@ -163,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 171
+      "durationMs": 244
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24430,
-      "endMs": 34990,
+      "startMs": 24579,
+      "endMs": 35139,
       "durationMs": 10560,
       "data": {
         "cueIndex": 3,
@@ -182,8 +182,8 @@
     {
       "kind": "screenshot",
       "label": "03-jump-pad-boost",
-      "startMs": 35545,
-      "endMs": 35730,
+      "startMs": 35672,
+      "endMs": 35843,
       "data": {
         "slug": "03-jump-pad-boost",
         "narrative": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
@@ -191,13 +191,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 185
+      "durationMs": 171
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35787,
-      "endMs": 44267,
+      "startMs": 35910,
+      "endMs": 44390,
       "durationMs": 8480,
       "data": {
         "cueIndex": 4,
@@ -210,8 +210,8 @@
     {
       "kind": "screenshot",
       "label": "04-crash-and-respawn",
-      "startMs": 44761,
-      "endMs": 44897,
+      "startMs": 44898,
+      "endMs": 45079,
       "data": {
         "slug": "04-crash-and-respawn",
         "narrative": "Instant respawn after a spike collision, incrementing the Attempt counter.",
@@ -219,13 +219,13 @@
         "index": 4
       },
       "id": 10,
-      "durationMs": 136
+      "durationMs": 181
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44898,
-      "endMs": 53378,
+      "startMs": 45079,
+      "endMs": 53559,
       "durationMs": 8480,
       "data": {
         "cueIndex": 5,
@@ -238,8 +238,8 @@
     {
       "kind": "key",
       "label": "p",
-      "startMs": 44898,
-      "endMs": 45244,
+      "startMs": 45079,
+      "endMs": 45425,
       "data": {
         "key": "p"
       },
@@ -249,8 +249,8 @@
     {
       "kind": "screenshot",
       "label": "05-pause-overlay",
-      "startMs": 53841,
-      "endMs": 54024,
+      "startMs": 54027,
+      "endMs": 54245,
       "data": {
         "slug": "05-pause-overlay",
         "narrative": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
@@ -258,26 +258,26 @@
         "index": 5
       },
       "id": 13,
-      "durationMs": 183
+      "durationMs": 218
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 55127,
-      "endMs": 55600,
+      "startMs": 55333,
+      "endMs": 55812,
       "point": {
         "x": 666.7,
-        "y": 460.2,
+        "y": 504.5,
         "normX": 0.463,
-        "normY": 0.4602
+        "normY": 0.5045
       },
       "box": {
         "x": 615.6,
-        "y": 440.2,
+        "y": 484.5,
         "width": 102.1,
         "height": 40,
         "normX": 0.4275,
-        "normY": 0.4402,
+        "normY": 0.4845,
         "normWidth": 0.0709,
         "normHeight": 0.04
       },
@@ -289,16 +289,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54025
+        "glideStartMs": 54245
       },
       "id": 14,
-      "durationMs": 473
+      "durationMs": 479
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 55655,
-      "endMs": 64375,
+      "startMs": 55867,
+      "endMs": 64587,
       "durationMs": 8720,
       "data": {
         "cueIndex": 6,
@@ -311,17 +311,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Dash",
-      "startMs": 64845,
-      "endMs": 68810,
+      "startMs": 65093,
+      "endMs": 69052,
       "box": {
-        "x": 164.3,
-        "y": 266.2,
-        "width": 1111.4,
-        "height": 486,
-        "normX": 0.1141,
-        "normY": 0.2662,
-        "normWidth": 0.7718,
-        "normHeight": 0.486
+        "x": 166.1,
+        "y": 270.9,
+        "width": 1107.7,
+        "height": 484.4,
+        "normX": 0.1154,
+        "normY": 0.2709,
+        "normWidth": 0.7693,
+        "normHeight": 0.4844
       },
       "data": {
         "heading": "Explore Chromatic Dash",
@@ -329,18 +329,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 950.2,
-          "y": 368.7,
-          "width": 254,
-          "height": 280.8,
-          "normX": 0.6599,
-          "normY": 0.3687,
-          "normWidth": 0.1764,
-          "normHeight": 0.2808
+          "x": 949.9,
+          "y": 370.8,
+          "width": 253.6,
+          "height": 280.4,
+          "normX": 0.6596,
+          "normY": 0.3708,
+          "normWidth": 0.1761,
+          "normHeight": 0.2804
         }
       },
       "id": 16,
-      "durationMs": 3965
+      "durationMs": 3959
     }
   ]
 }
