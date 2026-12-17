@@ -3,40 +3,112 @@
   "slug": "04-themes-and-adaptive-audio",
   "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-10T20:45:58.891Z",
-  "clockOriginEpochMs": 1796935540665,
+  "generatedAt": "2026-12-17T03:56:41.207Z",
+  "clockOriginEpochMs": 1797479709488,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 18226
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 84800,
+    "rawVideoDurationMs": 84280
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 4,
+      "endMs": 2506,
+      "durationMs": 2502,
+      "label": "Perceptual Themes & Adaptive Synth"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 18226,
-      "durationMs": 18226,
+      "startMs": 2506,
+      "endMs": 79337,
+      "durationMs": 76831,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 79337,
+      "endMs": 83286,
+      "durationMs": 3949,
+      "label": "Explore Chromatic Dash"
+    },
     "sections": [
       {
         "title": "Episode 4: ThemeCAD Spectrum picker, Lock Theme vs live drift, Tartlet Synth drawer, and Sound controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 18197,
-        "durationMs": 18227
+        "endMs": 83287,
+        "durationMs": 83349
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Perceptual Themes & Adaptive Synth",
+      "startMs": 4,
+      "endMs": 2506,
+      "box": {
+        "x": 167.2,
+        "y": 313.7,
+        "width": 1105.6,
+        "height": 403.5,
+        "normX": 0.1161,
+        "normY": 0.3137,
+        "normWidth": 0.7678,
+        "normHeight": 0.4035
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Perceptual Themes & Adaptive Synth",
+        "subtitle": "Switch eleven ThemeCAD OKLab themes, toggle Lock Theme, and inspect the live Tartlet procedural soundtrack.",
+        "commands": [
+          "Spectrum Menu",
+          "Lock Theme",
+          "Tartlet Synth",
+          "M Mute"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2502
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2801,
+      "endMs": 13521,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 1,
+        "text": "High-speed rhythm platformers depend on instant visual and musical clarity. Chromatic Dash pairs eleven ThemeCAD perceptual palettes with a live Tartlet adaptive soundtrack.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13978,
+      "endMs": 29178,
+      "durationMs": 15200,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the Spectrum menu in the top bar to browse all eleven OKLab themes. Enable Lock Theme for a steady palette — switching from dark Main Menu to warm light Quest Log or deep emerald Jungle Biome while keeping crisp hazard contrast.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 1422,
-      "endMs": 1896,
+      "startMs": 15079,
+      "endMs": 15573,
       "point": {
         "x": 1180.1,
         "y": 28.1,
@@ -60,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 235
+        "glideStartMs": 13978
       },
-      "id": 1,
-      "durationMs": 474
+      "id": 4,
+      "durationMs": 494
     },
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 3087,
-      "endMs": 3551,
+      "startMs": 16698,
+      "endMs": 17157,
       "point": {
         "x": 1021.3,
         "y": 75.8,
@@ -92,16 +164,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 1921
+        "glideStartMs": 15580
       },
-      "id": 2,
-      "durationMs": 464
+      "id": 5,
+      "durationMs": 459
     },
     {
       "kind": "click",
       "label": "Quest Log",
-      "startMs": 4572,
-      "endMs": 5044,
+      "startMs": 18171,
+      "endMs": 18616,
       "point": {
         "x": 1108.8,
         "y": 260.8,
@@ -125,30 +197,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3559
+        "glideStartMs": 17180
       },
-      "id": 3,
-      "durationMs": 472
+      "id": 6,
+      "durationMs": 445
     },
     {
       "kind": "screenshot",
       "label": "01-theme-quest-log",
-      "startMs": 5218,
-      "endMs": 5395,
+      "startMs": 29645,
+      "endMs": 29848,
       "data": {
         "slug": "01-theme-quest-log",
         "narrative": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
         "imageRelPath": "screenshots/01-01-theme-quest-log.png",
         "index": 1
       },
-      "id": 4,
-      "durationMs": 177
+      "id": 7,
+      "durationMs": 203
     },
     {
       "kind": "click",
       "label": "Jungle Biome",
-      "startMs": 6461,
-      "endMs": 6920,
+      "startMs": 30945,
+      "endMs": 31389,
       "point": {
         "x": 1108.8,
         "y": 231.8,
@@ -172,30 +244,44 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 5395
+        "glideStartMs": 29848
       },
-      "id": 5,
-      "durationMs": 459
+      "id": 8,
+      "durationMs": 444
     },
     {
       "kind": "screenshot",
       "label": "02-theme-jungle-biome",
-      "startMs": 7076,
-      "endMs": 7266,
+      "startMs": 32307,
+      "endMs": 32475,
       "data": {
         "slug": "02-theme-jungle-biome",
         "narrative": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
         "imageRelPath": "screenshots/02-02-theme-jungle-biome.png",
         "index": 2
       },
-      "id": 6,
-      "durationMs": 190
+      "id": 9,
+      "durationMs": 168
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 32476,
+      "endMs": 44316,
+      "durationMs": 11840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Uncheck Lock Theme and launch a run to watch the Chromatic Graph glide smoothly between biome hues whenever you cross a portal — never sacrificing readability between platforms, spikes, and your icon.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
     },
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 8316,
-      "endMs": 8783,
+      "startMs": 33572,
+      "endMs": 34028,
       "point": {
         "x": 1021.3,
         "y": 75.8,
@@ -218,16 +304,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 7266
+        "glideStartMs": 32476
       },
-      "id": 7,
-      "durationMs": 467
+      "id": 11,
+      "durationMs": 456
     },
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 9852,
-      "endMs": 10330,
+      "startMs": 35159,
+      "endMs": 35618,
       "point": {
         "x": 1180.1,
         "y": 28.1,
@@ -251,16 +337,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 8789
+        "glideStartMs": 34035
       },
-      "id": 8,
-      "durationMs": 478
+      "id": 12,
+      "durationMs": 459
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 11467,
-      "endMs": 11948,
+      "startMs": 36697,
+      "endMs": 37155,
       "point": {
         "x": 720,
         "y": 575.2,
@@ -285,30 +371,44 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 10330
+        "glideStartMs": 35618
       },
-      "id": 9,
-      "durationMs": 481
+      "id": 13,
+      "durationMs": 458
     },
     {
       "kind": "screenshot",
       "label": "03-live-chromatic-drift",
-      "startMs": 12891,
-      "endMs": 13049,
+      "startMs": 44812,
+      "endMs": 44984,
       "data": {
         "slug": "03-live-chromatic-drift",
         "narrative": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
         "imageRelPath": "screenshots/03-03-live-chromatic-drift.png",
         "index": 3
       },
-      "id": 10,
-      "durationMs": 158
+      "id": 14,
+      "durationMs": 172
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 44984,
+      "endMs": 57224,
+      "durationMs": 12240,
+      "data": {
+        "cueIndex": 4,
+        "text": "Click Synth to open the live Tartlet Adaptive Soundtrack drawer. As you shift between Cube, Ship, and Wave modes, the procedural synth crossfades lead timbres and opens its filters in real time.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
     },
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 13953,
-      "endMs": 14431,
+      "startMs": 45847,
+      "endMs": 46379,
       "point": {
         "x": 1099.3,
         "y": 28.1,
@@ -333,30 +433,44 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13049
+        "glideStartMs": 44984
       },
-      "id": 11,
-      "durationMs": 478
+      "id": 16,
+      "durationMs": 532
     },
     {
       "kind": "screenshot",
       "label": "04-tartlet-synth-drawer",
-      "startMs": 14802,
-      "endMs": 14947,
+      "startMs": 57710,
+      "endMs": 57894,
       "data": {
         "slug": "04-tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
         "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.png",
         "index": 4
       },
-      "id": 12,
-      "durationMs": 145
+      "id": 17,
+      "durationMs": 184
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 57894,
+      "endMs": 67654,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 5,
+        "text": "You can mute or unmute the soundtrack and sound effects at any time using the Sound toggle in the top bar or by pressing M, synced across the entire site.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 15853,
-      "endMs": 16327,
+      "startMs": 58774,
+      "endMs": 59251,
       "point": {
         "x": 1018.4,
         "y": 28.1,
@@ -381,16 +495,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14947
+        "glideStartMs": 57894
       },
-      "id": 13,
-      "durationMs": 474
+      "id": 19,
+      "durationMs": 477
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 17426,
-      "endMs": 17866,
+      "startMs": 61054,
+      "endMs": 61507,
       "point": {
         "x": 1018.5,
         "y": 28.1,
@@ -415,24 +529,72 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16507
+        "glideStartMs": 60200
       },
-      "id": 14,
-      "durationMs": 440
+      "id": 20,
+      "durationMs": 453
     },
     {
       "kind": "screenshot",
       "label": "05-audio-controls",
-      "startMs": 18036,
-      "endMs": 18170,
+      "startMs": 68151,
+      "endMs": 68353,
       "data": {
         "slug": "05-audio-controls",
         "narrative": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
         "imageRelPath": "screenshots/05-05-audio-controls.png",
         "index": 5
       },
-      "id": 15,
-      "durationMs": 134
+      "id": 21,
+      "durationMs": 202
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 68357,
+      "endMs": 78837,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 6,
+        "text": "Perceptual color, live procedural synth, and crisp one-button rhythm gameplay — jump into Chromatic Dash and chase a one-hundred-percent run across all six stages.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 22
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Dash",
+      "startMs": 79337,
+      "endMs": 83286,
+      "box": {
+        "x": 166.1,
+        "y": 270.9,
+        "width": 1107.8,
+        "height": 484.4,
+        "normX": 0.1154,
+        "normY": 0.2709,
+        "normWidth": 0.7693,
+        "normHeight": 0.4844
+      },
+      "data": {
+        "heading": "Explore Chromatic Dash",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-dash/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "jungleBiome",
+        "qrBox": {
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
+        }
+      },
+      "id": 23,
+      "durationMs": 3949
     }
   ]
 }

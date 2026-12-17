@@ -3,8 +3,8 @@
   "slug": "01-core-rhythm-platforming",
   "title": "Episode 1 — One-Button Rhythm Platforming",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-10T20:52:16.784Z",
-  "clockOriginEpochMs": 1796935851873,
+  "generatedAt": "2026-12-17T03:52:23.900Z",
+  "clockOriginEpochMs": 1797479467711,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 71840,
-    "rawVideoDurationMs": 71320
+    "durationMs": 70240,
+    "rawVideoDurationMs": 69720
   },
   "segments": {
     "introSplash": {
-      "startMs": 18,
-      "endMs": 2608,
-      "durationMs": 2590,
+      "startMs": 9,
+      "endMs": 2536,
+      "durationMs": 2527,
       "label": "One-Button Rhythm Platforming"
     },
     "gameplay": {
-      "startMs": 2608,
-      "endMs": 66196,
-      "durationMs": 63588,
+      "startMs": 2536,
+      "endMs": 64845,
+      "durationMs": 62309,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 66196,
-      "endMs": 70307,
-      "durationMs": 4111,
+      "startMs": 64845,
+      "endMs": 68810,
+      "durationMs": 3965,
       "label": "Explore Chromatic Dash"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Core one-button Cube jumps, pads, attempts, and pause",
         "status": "passed",
         "startMs": 0,
-        "endMs": 70309,
-        "durationMs": 70368
+        "endMs": 68812,
+        "durationMs": 68921
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "One-Button Rhythm Platforming",
-      "startMs": 18,
-      "endMs": 2608,
+      "startMs": 9,
+      "endMs": 2536,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -65,17 +65,21 @@
         "badge": "Episode 1",
         "title": "One-Button Rhythm Platforming",
         "subtitle": "Launch Stereo Prism, time Cube jumps over spikes and platforms, ride jump pads, and track attempts.",
-        "commands": ["Space / Click", "Jump Pads", "P Pause"],
+        "commands": [
+          "Space / Click",
+          "Jump Pads",
+          "P Pause"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2590
+      "durationMs": 2527
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3161,
-      "endMs": 10921,
+      "startMs": 2891,
+      "endMs": 10651,
       "durationMs": 7760,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "01-title-screen",
-      "startMs": 11419,
-      "endMs": 11792,
+      "startMs": 11150,
+      "endMs": 11329,
       "data": {
         "slug": "01-title-screen",
         "narrative": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 373
+      "durationMs": 179
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11793,
-      "endMs": 24193,
+      "startMs": 11329,
+      "endMs": 23729,
       "durationMs": 12400,
       "data": {
         "cueIndex": 2,
@@ -116,8 +120,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 13173,
-      "endMs": 13890,
+      "startMs": 12373,
+      "endMs": 12918,
       "point": {
         "x": 720,
         "y": 575.2,
@@ -142,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11794
+        "glideStartMs": 11329
       },
       "id": 5,
-      "durationMs": 717
+      "durationMs": 545
     },
     {
       "kind": "screenshot",
       "label": "02-cube-jumps",
-      "startMs": 24720,
-      "endMs": 24957,
+      "startMs": 24259,
+      "endMs": 24430,
       "data": {
         "slug": "02-cube-jumps",
         "narrative": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
@@ -159,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 237
+      "durationMs": 171
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24958,
-      "endMs": 35518,
+      "startMs": 24430,
+      "endMs": 34990,
       "durationMs": 10560,
       "data": {
         "cueIndex": 3,
@@ -178,8 +182,8 @@
     {
       "kind": "screenshot",
       "label": "03-jump-pad-boost",
-      "startMs": 36073,
-      "endMs": 36306,
+      "startMs": 35545,
+      "endMs": 35730,
       "data": {
         "slug": "03-jump-pad-boost",
         "narrative": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
@@ -187,13 +191,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 233
+      "durationMs": 185
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 36366,
-      "endMs": 44846,
+      "startMs": 35787,
+      "endMs": 44267,
       "durationMs": 8480,
       "data": {
         "cueIndex": 4,
@@ -206,8 +210,8 @@
     {
       "kind": "screenshot",
       "label": "04-crash-and-respawn",
-      "startMs": 45402,
-      "endMs": 45664,
+      "startMs": 44761,
+      "endMs": 44897,
       "data": {
         "slug": "04-crash-and-respawn",
         "narrative": "Instant respawn after a spike collision, incrementing the Attempt counter.",
@@ -215,13 +219,13 @@
         "index": 4
       },
       "id": 10,
-      "durationMs": 262
+      "durationMs": 136
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 45666,
-      "endMs": 54146,
+      "startMs": 44898,
+      "endMs": 53378,
       "durationMs": 8480,
       "data": {
         "cueIndex": 5,
@@ -234,19 +238,19 @@
     {
       "kind": "key",
       "label": "p",
-      "startMs": 45667,
-      "endMs": 46011,
+      "startMs": 44898,
+      "endMs": 45244,
       "data": {
         "key": "p"
       },
       "id": 12,
-      "durationMs": 344
+      "durationMs": 346
     },
     {
       "kind": "screenshot",
       "label": "05-pause-overlay",
-      "startMs": 54615,
-      "endMs": 54943,
+      "startMs": 53841,
+      "endMs": 54024,
       "data": {
         "slug": "05-pause-overlay",
         "narrative": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
@@ -254,13 +258,13 @@
         "index": 5
       },
       "id": 13,
-      "durationMs": 328
+      "durationMs": 183
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 56373,
-      "endMs": 56901,
+      "startMs": 55127,
+      "endMs": 55600,
       "point": {
         "x": 666.7,
         "y": 460.2,
@@ -285,16 +289,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54943
+        "glideStartMs": 54025
       },
       "id": 14,
-      "durationMs": 528
+      "durationMs": 473
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 56978,
-      "endMs": 65698,
+      "startMs": 55655,
+      "endMs": 64375,
       "durationMs": 8720,
       "data": {
         "cueIndex": 6,
@@ -307,15 +311,15 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Dash",
-      "startMs": 66196,
-      "endMs": 70307,
+      "startMs": 64845,
+      "endMs": 68810,
       "box": {
         "x": 164.3,
-        "y": 266.1,
-        "width": 1111.5,
+        "y": 266.2,
+        "width": 1111.4,
         "height": 486,
         "normX": 0.1141,
-        "normY": 0.2661,
+        "normY": 0.2662,
         "normWidth": 0.7718,
         "normHeight": 0.486
       },
@@ -325,18 +329,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 951.2,
-          "y": 363,
-          "width": 255.1,
-          "height": 282,
-          "normX": 0.6606,
-          "normY": 0.363,
-          "normWidth": 0.1772,
-          "normHeight": 0.282
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
         }
       },
       "id": 16,
-      "durationMs": 4111
+      "durationMs": 3965
     }
   ]
 }

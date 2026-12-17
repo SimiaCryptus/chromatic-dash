@@ -3,8 +3,8 @@
   "slug": "02-portals-and-vehicles",
   "title": "Episode 2 — Portals, Vehicles & Gravity Flips",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-10T20:58:01.091Z",
-  "clockOriginEpochMs": 1796936194788,
+  "generatedAt": "2026-12-17T03:53:49.126Z",
+  "clockOriginEpochMs": 1797479544014,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 78400,
-    "rawVideoDurationMs": 77880
+    "durationMs": 78000,
+    "rawVideoDurationMs": 77480
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2526,
-      "durationMs": 2517,
+      "startMs": 5,
+      "endMs": 2506,
+      "durationMs": 2501,
       "label": "Portals, Vehicles & Gravity Flips"
     },
     "gameplay": {
-      "startMs": 2526,
-      "endMs": 73017,
-      "durationMs": 70491,
+      "startMs": 2506,
+      "endMs": 72550,
+      "durationMs": 70044,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 73017,
-      "endMs": 76962,
-      "durationMs": 3945,
+      "startMs": 72550,
+      "endMs": 76505,
+      "durationMs": 3955,
       "label": "Explore Chromatic Dash"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Jump orbs, Ship flight, Ball gravity flips, Wave corridors, and Hyper speed",
         "status": "passed",
         "startMs": 0,
-        "endMs": 76963,
-        "durationMs": 77007
+        "endMs": 76506,
+        "durationMs": 76573
       }
     ]
   },
@@ -49,12 +49,12 @@
     {
       "kind": "splash_intro",
       "label": "Portals, Vehicles & Gravity Flips",
-      "startMs": 9,
-      "endMs": 2526,
+      "startMs": 5,
+      "endMs": 2506,
       "box": {
         "x": 166.1,
         "y": 311,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 404.3,
         "normX": 0.1154,
         "normY": 0.311,
@@ -65,17 +65,22 @@
         "badge": "Episode 2",
         "title": "Portals, Vehicles & Gravity Flips",
         "subtitle": "Master mid-air Jump Orbs, Ship flight, Ball gravity flips, Wave diagonals, and Hyper speed portals.",
-        "commands": ["Ship Portal", "Ball Gravity", "Wave Tunnel", "1.5× Hyper"],
+        "commands": [
+          "Ship Portal",
+          "Ball Gravity",
+          "Wave Tunnel",
+          "1.5× Hyper"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2517
+      "durationMs": 2501
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 4161,
-      "endMs": 4770,
+      "startMs": 3939,
+      "endMs": 4410,
       "point": {
         "x": 720,
         "y": 575.2,
@@ -100,16 +105,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2907
+        "glideStartMs": 2803
       },
       "id": 2,
-      "durationMs": 609
+      "durationMs": 471
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4856,
-      "endMs": 15816,
+      "startMs": 4522,
+      "endMs": 15482,
       "durationMs": 10960,
       "data": {
         "cueIndex": 1,
@@ -122,8 +127,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16289,
-      "endMs": 26929,
+      "startMs": 15954,
+      "endMs": 26594,
       "durationMs": 10640,
       "data": {
         "cueIndex": 2,
@@ -136,8 +141,8 @@
     {
       "kind": "screenshot",
       "label": "01-ship-flight",
-      "startMs": 27429,
-      "endMs": 27602,
+      "startMs": 27107,
+      "endMs": 27302,
       "data": {
         "slug": "01-ship-flight",
         "narrative": "Ship mode gliding through Stereo Prism's floor-and-ceiling pillar corridor after crossing the Ship portal.",
@@ -145,13 +150,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 173
+      "durationMs": 195
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27603,
-      "endMs": 38723,
+      "startMs": 27302,
+      "endMs": 38422,
       "durationMs": 11120,
       "data": {
         "cueIndex": 3,
@@ -164,8 +169,8 @@
     {
       "kind": "screenshot",
       "label": "02-ball-gravity-flip",
-      "startMs": 39224,
-      "endMs": 39495,
+      "startMs": 38967,
+      "endMs": 39186,
       "data": {
         "slug": "02-ball-gravity-flip",
         "narrative": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes.",
@@ -173,13 +178,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 271
+      "durationMs": 219
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 39495,
-      "endMs": 50215,
+      "startMs": 39186,
+      "endMs": 49906,
       "durationMs": 10720,
       "data": {
         "cueIndex": 4,
@@ -192,8 +197,8 @@
     {
       "kind": "screenshot",
       "label": "03-wave-corridor",
-      "startMs": 50748,
-      "endMs": 50937,
+      "startMs": 50418,
+      "endMs": 50637,
       "data": {
         "slug": "03-wave-corridor",
         "narrative": "Wave mode carving 45-degree diagonal trails through Level 4's staggered corridor.",
@@ -201,13 +206,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 189
+      "durationMs": 219
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 50937,
-      "endMs": 61017,
+      "startMs": 50637,
+      "endMs": 60717,
       "durationMs": 10080,
       "data": {
         "cueIndex": 5,
@@ -220,8 +225,8 @@
     {
       "kind": "screenshot",
       "label": "04-hyper-speed-portal",
-      "startMs": 61519,
-      "endMs": 61822,
+      "startMs": 61232,
+      "endMs": 61434,
       "data": {
         "slug": "04-hyper-speed-portal",
         "narrative": "1.5× Hyper speed sprint in Level 4 with shifted OKLab palette and high-intensity trail.",
@@ -229,13 +234,13 @@
         "index": 4
       },
       "id": 11,
-      "durationMs": 303
+      "durationMs": 202
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 61864,
-      "endMs": 72504,
+      "startMs": 61438,
+      "endMs": 72078,
       "durationMs": 10640,
       "data": {
         "cueIndex": 6,
@@ -248,17 +253,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Dash",
-      "startMs": 73017,
-      "endMs": 76962,
+      "startMs": 72550,
+      "endMs": 76505,
       "box": {
-        "x": 167.2,
-        "y": 273.7,
-        "width": 1105.6,
-        "height": 483.4,
-        "normX": 0.1161,
-        "normY": 0.2737,
-        "normWidth": 0.7678,
-        "normHeight": 0.4834
+        "x": 164.3,
+        "y": 266.1,
+        "width": 1111.5,
+        "height": 486,
+        "normX": 0.1141,
+        "normY": 0.2661,
+        "normWidth": 0.7718,
+        "normHeight": 0.486
       },
       "data": {
         "heading": "Explore Chromatic Dash",
@@ -266,18 +271,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 949.9,
-          "y": 370.8,
-          "width": 253.7,
-          "height": 280.4,
-          "normX": 0.6596,
-          "normY": 0.3708,
-          "normWidth": 0.1761,
-          "normHeight": 0.2804
+          "x": 950.5,
+          "y": 366.9,
+          "width": 254.4,
+          "height": 281.2,
+          "normX": 0.6601,
+          "normY": 0.3669,
+          "normWidth": 0.1767,
+          "normHeight": 0.2812
         }
       },
       "id": 13,
-      "durationMs": 3945
+      "durationMs": 3955
     }
   ]
 }

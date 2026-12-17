@@ -3,8 +3,8 @@
   "slug": "03-practice-and-levels",
   "title": "Episode 3 — Practice Mode & Six Escalating Levels",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-10T20:59:23.137Z",
-  "clockOriginEpochMs": 1796936281175,
+  "generatedAt": "2026-12-17T03:55:09.386Z",
+  "clockOriginEpochMs": 1797479629262,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 75200,
-    "rawVideoDurationMs": 74680
+    "durationMs": 74200,
+    "rawVideoDurationMs": 73680
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2469,
-      "durationMs": 2467,
+      "endMs": 2515,
+      "durationMs": 2513,
       "label": "Practice Mode & Six Levels"
     },
     "gameplay": {
-      "startMs": 2469,
-      "endMs": 69826,
-      "durationMs": 67357,
+      "startMs": 2515,
+      "endMs": 68892,
+      "durationMs": 66377,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 69826,
-      "endMs": 73730,
-      "durationMs": 3904,
+      "startMs": 68892,
+      "endMs": 72769,
+      "durationMs": 3877,
       "label": "Explore Chromatic Dash"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: 6-level selector, Practice Mode checkpoints (Z/X), checkpoint respawn, and Level Complete",
         "status": "passed",
         "startMs": 0,
-        "endMs": 73731,
-        "durationMs": 73765
+        "endMs": 72770,
+        "durationMs": 72835
       }
     ]
   },
@@ -50,32 +50,36 @@
       "kind": "splash_intro",
       "label": "Practice Mode & Six Levels",
       "startMs": 2,
-      "endMs": 2469,
+      "endMs": 2515,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 3",
         "title": "Practice Mode & Six Levels",
         "subtitle": "Browse all six stages, drop manual checkpoints with Z and X, respawn mid-level, and clear the finish beam.",
-        "commands": ["6 Stages", "Practice Mode", "Z / X Checkpoints"],
+        "commands": [
+          "6 Stages",
+          "Practice Mode",
+          "Z / X Checkpoints"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2467
+      "durationMs": 2513
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2732,
-      "endMs": 13452,
+      "startMs": 2830,
+      "endMs": 13550,
       "durationMs": 10720,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "01-six-levels",
-      "startMs": 13916,
-      "endMs": 14104,
+      "startMs": 14012,
+      "endMs": 14224,
       "data": {
         "slug": "01-six-levels",
         "narrative": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 188
+      "durationMs": 212
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14104,
-      "endMs": 24904,
+      "startMs": 14225,
+      "endMs": 25025,
       "durationMs": 10800,
       "data": {
         "cueIndex": 2,
@@ -116,8 +120,8 @@
     {
       "kind": "click",
       "label": "5. Polychrome Core Insane · Best 0%",
-      "startMs": 15218,
-      "endMs": 15702,
+      "startMs": 15264,
+      "endMs": 15725,
       "point": {
         "x": 720,
         "y": 471.4,
@@ -141,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14104
+        "glideStartMs": 14225
       },
       "id": 5,
-      "durationMs": 484
+      "durationMs": 461
     },
     {
       "kind": "click",
       "label": "btn-practice",
-      "startMs": 16875,
-      "endMs": 17344,
+      "startMs": 16748,
+      "endMs": 17239,
       "point": {
         "x": 848.2,
         "y": 28.1,
@@ -175,16 +179,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15712
+        "glideStartMs": 15732
       },
       "id": 6,
-      "durationMs": 469
+      "durationMs": 491
     },
     {
       "kind": "screenshot",
       "label": "02-practice-enabled",
-      "startMs": 25368,
-      "endMs": 25539,
+      "startMs": 25490,
+      "endMs": 25716,
       "data": {
         "slug": "02-practice-enabled",
         "narrative": "Level 5 (Polychrome Core) selected with Practice Mode enabled and synced to the page URL.",
@@ -192,13 +196,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 171
+      "durationMs": 226
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25539,
-      "endMs": 35459,
+      "startMs": 25716,
+      "endMs": 35636,
       "durationMs": 9920,
       "data": {
         "cueIndex": 3,
@@ -211,8 +215,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 26634,
-      "endMs": 27116,
+      "startMs": 26779,
+      "endMs": 27277,
       "point": {
         "x": 720,
         "y": 565.1,
@@ -237,27 +241,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25539
+        "glideStartMs": 25717
       },
       "id": 9,
-      "durationMs": 482
+      "durationMs": 498
     },
     {
       "kind": "key",
       "label": "z",
-      "startMs": 28763,
-      "endMs": 29111,
+      "startMs": 28899,
+      "endMs": 29256,
       "data": {
         "key": "z"
       },
       "id": 10,
-      "durationMs": 348
+      "durationMs": 357
     },
     {
       "kind": "screenshot",
       "label": "03-checkpoint-placed",
-      "startMs": 35994,
-      "endMs": 36176,
+      "startMs": 36209,
+      "endMs": 36490,
       "data": {
         "slug": "03-checkpoint-placed",
         "narrative": "Manual Practice Mode checkpoint placed mid-run in Polychrome Core with Z.",
@@ -265,13 +269,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 182
+      "durationMs": 281
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 36223,
-      "endMs": 45583,
+      "startMs": 36521,
+      "endMs": 45881,
       "durationMs": 9360,
       "data": {
         "cueIndex": 4,
@@ -284,19 +288,19 @@
     {
       "kind": "key",
       "label": "x",
-      "startMs": 38046,
-      "endMs": 38387,
+      "startMs": 38321,
+      "endMs": 38677,
       "data": {
         "key": "x"
       },
       "id": 13,
-      "durationMs": 341
+      "durationMs": 356
     },
     {
       "kind": "screenshot",
       "label": "04-checkpoint-respawn",
-      "startMs": 46228,
-      "endMs": 47060,
+      "startMs": 46382,
+      "endMs": 46512,
       "data": {
         "slug": "04-checkpoint-respawn",
         "narrative": "Respawned directly at the saved Practice checkpoint without resetting to 0%.",
@@ -304,13 +308,13 @@
         "index": 4
       },
       "id": 14,
-      "durationMs": 832
+      "durationMs": 130
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 47170,
-      "endMs": 57410,
+      "startMs": 46532,
+      "endMs": 56772,
       "durationMs": 10240,
       "data": {
         "cueIndex": 5,
@@ -323,8 +327,8 @@
     {
       "kind": "click",
       "label": "btn-practice",
-      "startMs": 49646,
-      "endMs": 50572,
+      "startMs": 47467,
+      "endMs": 48018,
       "point": {
         "x": 848,
         "y": 28.1,
@@ -349,16 +353,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47170
+        "glideStartMs": 46532
       },
       "id": 16,
-      "durationMs": 926
+      "durationMs": 551
     },
     {
       "kind": "screenshot",
       "label": "05-level-complete",
-      "startMs": 58164,
-      "endMs": 58404,
+      "startMs": 57253,
+      "endMs": 57452,
       "data": {
         "slug": "05-level-complete",
         "narrative": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression.",
@@ -366,13 +370,13 @@
         "index": 5
       },
       "id": 17,
-      "durationMs": 240
+      "durationMs": 199
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 58404,
-      "endMs": 69364,
+      "startMs": 57452,
+      "endMs": 68412,
       "durationMs": 10960,
       "data": {
         "cueIndex": 6,
@@ -385,8 +389,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Dash",
-      "startMs": 69826,
-      "endMs": 73730,
+      "startMs": 68892,
+      "endMs": 72769,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -414,7 +418,7 @@
         }
       },
       "id": 19,
-      "durationMs": 3904
+      "durationMs": 3877
     }
   ]
 }
