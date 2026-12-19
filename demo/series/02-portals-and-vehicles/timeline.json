@@ -146,7 +146,7 @@
       "data": {
         "slug": "01-ship-flight",
         "narrative": "Ship mode gliding through Stereo Prism's floor-and-ceiling pillar corridor after crossing the Ship portal.",
-        "imageRelPath": "screenshots/01-01-ship-flight.png",
+        "imageRelPath": "screenshots/01-01-ship-flight.webp",
         "index": 1
       },
       "id": 5,
@@ -174,7 +174,7 @@
       "data": {
         "slug": "02-ball-gravity-flip",
         "narrative": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes.",
-        "imageRelPath": "screenshots/02-02-ball-gravity-flip.png",
+        "imageRelPath": "screenshots/02-02-ball-gravity-flip.webp",
         "index": 2
       },
       "id": 7,
@@ -202,7 +202,7 @@
       "data": {
         "slug": "03-wave-corridor",
         "narrative": "Wave mode carving 45-degree diagonal trails through Level 4's staggered corridor.",
-        "imageRelPath": "screenshots/03-03-wave-corridor.png",
+        "imageRelPath": "screenshots/03-03-wave-corridor.webp",
         "index": 3
       },
       "id": 9,
@@ -230,7 +230,7 @@
       "data": {
         "slug": "04-hyper-speed-portal",
         "narrative": "1.5× Hyper speed sprint in Level 4 with shifted OKLab palette and high-intensity trail.",
-        "imageRelPath": "screenshots/04-04-hyper-speed-portal.png",
+        "imageRelPath": "screenshots/04-04-hyper-speed-portal.webp",
         "index": 4
       },
       "id": 11,

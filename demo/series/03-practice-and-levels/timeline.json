@@ -97,7 +97,7 @@
       "data": {
         "slug": "01-six-levels",
         "narrative": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector.",
-        "imageRelPath": "screenshots/01-01-six-levels.png",
+        "imageRelPath": "screenshots/01-01-six-levels.webp",
         "index": 1
       },
       "id": 3,
@@ -192,7 +192,7 @@
       "data": {
         "slug": "02-practice-enabled",
         "narrative": "Level 5 (Polychrome Core) selected with Practice Mode enabled and synced to the page URL.",
-        "imageRelPath": "screenshots/02-02-practice-enabled.png",
+        "imageRelPath": "screenshots/02-02-practice-enabled.webp",
         "index": 2
       },
       "id": 7,
@@ -265,7 +265,7 @@
       "data": {
         "slug": "03-checkpoint-placed",
         "narrative": "Manual Practice Mode checkpoint placed mid-run in Polychrome Core with Z.",
-        "imageRelPath": "screenshots/03-03-checkpoint-placed.png",
+        "imageRelPath": "screenshots/03-03-checkpoint-placed.webp",
         "index": 3
       },
       "id": 11,
@@ -304,7 +304,7 @@
       "data": {
         "slug": "04-checkpoint-respawn",
         "narrative": "Respawned directly at the saved Practice checkpoint without resetting to 0%.",
-        "imageRelPath": "screenshots/04-04-checkpoint-respawn.png",
+        "imageRelPath": "screenshots/04-04-checkpoint-respawn.webp",
         "index": 4
       },
       "id": 14,
@@ -366,7 +366,7 @@
       "data": {
         "slug": "05-level-complete",
         "narrative": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression.",
-        "imageRelPath": "screenshots/05-05-level-complete.png",
+        "imageRelPath": "screenshots/05-05-level-complete.webp",
         "index": 5
       },
       "id": 17,

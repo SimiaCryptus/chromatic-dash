@@ -210,7 +210,7 @@
       "data": {
         "slug": "01-theme-quest-log",
         "narrative": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
-        "imageRelPath": "screenshots/01-01-theme-quest-log.png",
+        "imageRelPath": "screenshots/01-01-theme-quest-log.webp",
         "index": 1
       },
       "id": 7,
@@ -257,7 +257,7 @@
       "data": {
         "slug": "02-theme-jungle-biome",
         "narrative": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
-        "imageRelPath": "screenshots/02-02-theme-jungle-biome.png",
+        "imageRelPath": "screenshots/02-02-theme-jungle-biome.webp",
         "index": 2
       },
       "id": 9,
@@ -384,7 +384,7 @@
       "data": {
         "slug": "03-live-chromatic-drift",
         "narrative": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
-        "imageRelPath": "screenshots/03-03-live-chromatic-drift.png",
+        "imageRelPath": "screenshots/03-03-live-chromatic-drift.webp",
         "index": 3
       },
       "id": 14,
@@ -446,7 +446,7 @@
       "data": {
         "slug": "04-tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
-        "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.png",
+        "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.webp",
         "index": 4
       },
       "id": 17,
@@ -542,7 +542,7 @@
       "data": {
         "slug": "05-audio-controls",
         "narrative": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
-        "imageRelPath": "screenshots/05-05-audio-controls.png",
+        "imageRelPath": "screenshots/05-05-audio-controls.webp",
         "index": 5
       },
       "id": 21,

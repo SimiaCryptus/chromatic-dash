@@ -7,7 +7,7 @@
 
 > **Tap or hold one button to leap spikes, fly through tight tunnels, and flip gravity across six rhythm-synced obstacle courses where every portal shifts your vehicle, OKLab colors, and procedural music.**
 
-![Chromatic Dash screenshot](demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png)
+![Chromatic Dash screenshot](demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.webp)
 
 ## Play Online
 

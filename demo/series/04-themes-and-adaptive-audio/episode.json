@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
-          "imageRelPath": "screenshots/01-01-theme-quest-log.png",
+          "imageRelPath": "screenshots/01-01-theme-quest-log.webp",
           "alt": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open."
         },
         {
           "kind": "screenshot",
           "text": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
-          "imageRelPath": "screenshots/02-02-theme-jungle-biome.png",
+          "imageRelPath": "screenshots/02-02-theme-jungle-biome.webp",
           "alt": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas."
         },
         {
           "kind": "screenshot",
           "text": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
-          "imageRelPath": "screenshots/03-03-live-chromatic-drift.png",
+          "imageRelPath": "screenshots/03-03-live-chromatic-drift.webp",
           "alt": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal."
         },
         {
           "kind": "screenshot",
           "text": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
-          "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.png",
+          "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.webp",
           "alt": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed."
         },
         {
           "kind": "screenshot",
           "text": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
-          "imageRelPath": "screenshots/05-05-audio-controls.png",
+          "imageRelPath": "screenshots/05-05-audio-controls.webp",
           "alt": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active."
         }
       ],

@@ -97,7 +97,7 @@
       "data": {
         "slug": "01-title-screen",
         "narrative": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
-        "imageRelPath": "screenshots/01-01-title-screen.png",
+        "imageRelPath": "screenshots/01-01-title-screen.webp",
         "index": 1
       },
       "id": 3,
@@ -159,7 +159,7 @@
       "data": {
         "slug": "02-cube-jumps",
         "narrative": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
-        "imageRelPath": "screenshots/02-02-cube-jumps.png",
+        "imageRelPath": "screenshots/02-02-cube-jumps.webp",
         "index": 2
       },
       "id": 6,
@@ -187,7 +187,7 @@
       "data": {
         "slug": "03-jump-pad-boost",
         "narrative": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
-        "imageRelPath": "screenshots/03-03-jump-pad-boost.png",
+        "imageRelPath": "screenshots/03-03-jump-pad-boost.webp",
         "index": 3
       },
       "id": 8,
@@ -215,7 +215,7 @@
       "data": {
         "slug": "04-crash-and-respawn",
         "narrative": "Instant respawn after a spike collision, incrementing the Attempt counter.",
-        "imageRelPath": "screenshots/04-04-crash-and-respawn.png",
+        "imageRelPath": "screenshots/04-04-crash-and-respawn.webp",
         "index": 4
       },
       "id": 10,
@@ -254,7 +254,7 @@
       "data": {
         "slug": "05-pause-overlay",
         "narrative": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
-        "imageRelPath": "screenshots/05-05-pause-overlay.png",
+        "imageRelPath": "screenshots/05-05-pause-overlay.webp",
         "index": 5
       },
       "id": 13,

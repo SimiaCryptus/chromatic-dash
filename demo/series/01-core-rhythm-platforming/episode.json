@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
-          "imageRelPath": "screenshots/01-01-title-screen.png",
+          "imageRelPath": "screenshots/01-01-title-screen.webp",
           "alt": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop."
         },
         {
           "kind": "screenshot",
           "text": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
-          "imageRelPath": "screenshots/02-02-cube-jumps.png",
+          "imageRelPath": "screenshots/02-02-cube-jumps.webp",
           "alt": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms."
         },
         {
           "kind": "screenshot",
           "text": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
-          "imageRelPath": "screenshots/03-03-jump-pad-boost.png",
+          "imageRelPath": "screenshots/03-03-jump-pad-boost.webp",
           "alt": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking."
         },
         {
           "kind": "screenshot",
           "text": "Instant respawn after a spike collision, incrementing the Attempt counter.",
-          "imageRelPath": "screenshots/04-04-crash-and-respawn.png",
+          "imageRelPath": "screenshots/04-04-crash-and-respawn.webp",
           "alt": "Instant respawn after a spike collision, incrementing the Attempt counter."
         },
         {
           "kind": "screenshot",
           "text": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
-          "imageRelPath": "screenshots/05-05-pause-overlay.png",
+          "imageRelPath": "screenshots/05-05-pause-overlay.webp",
           "alt": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls."
         }
       ],

@@ -9,12 +9,12 @@
   "readme": "COGNOTIK.md",
   "thumbnail": "logo.svg",
   "screenshots": [
-    "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
-    "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
-    "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
-    "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
-    "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
-    "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png"
+    "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.webp",
+    "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.webp",
+    "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.webp",
+    "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.webp",
+    "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.webp",
+    "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.webp"
   ],
   "display": "catalog-display.js",
   "order": 16,
