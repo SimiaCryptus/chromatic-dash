@@ -106,8 +106,12 @@ defineEpisode(
         return g.attempts > prev && g.phase === "playing";
       }, attemptsBefore);
       await setAutoPilot(page, true);
-      const attemptText = await page.locator("#hud-attempt").textContent();
-      expect(Number.parseInt(attemptText || "0", 10)).toBeGreaterThan(attemptsBefore);
+      await expect
+        .poll(async () => {
+          const text = await page.locator("#hud-attempt").textContent();
+          return Number.parseInt(text || "0", 10);
+        })
+        .toBeGreaterThan(attemptsBefore);
       await demoWait(page, paced, 1200, 150);
     });
 

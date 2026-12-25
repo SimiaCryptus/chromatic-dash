@@ -1,24 +1,24 @@
 1
-00:00:02,828 --> 00:00:13,548
+00:00:02,714 --> 00:00:13,434
 High-speed rhythm platformers depend on instant visual and musical clarity. Chromatic Dash pairs eleven ThemeCAD perceptual palettes with a live Tartlet adaptive soundtrack.
 
 2
-00:00:14,009 --> 00:00:29,209
+00:00:13,890 --> 00:00:29,090
 Open the Spectrum menu in the top bar to browse all eleven OKLab themes. Enable Lock Theme for a steady palette — switching from dark Main Menu to warm light Quest Log or deep emerald Jungle Biome while keeping crisp hazard contrast.
 
 3
-00:00:32,631 --> 00:00:44,471
+00:00:33,216 --> 00:00:45,056
 Uncheck Lock Theme and launch a run to watch the Chromatic Graph glide smoothly between biome hues whenever you cross a portal — never sacrificing readability between platforms, spikes, and your icon.
 
 4
-00:00:45,179 --> 00:00:57,419
+00:00:46,227 --> 00:00:58,467
 Click Synth to open the live Tartlet Adaptive Soundtrack drawer. As you shift between Cube, Ship, and Wave modes, the procedural synth crossfades lead timbres and opens its filters in real time.
 
 5
-00:00:58,143 --> 00:01:07,903
+00:00:59,502 --> 00:01:09,262
 You can mute or unmute the soundtrack and sound effects at any time using the Sound toggle in the top bar or by pressing M, synced across the entire site.
 
 6
-00:01:08,629 --> 00:01:19,109
+00:01:10,319 --> 00:01:20,799
 Perceptual color, live procedural synth, and crisp one-button rhythm gameplay — jump into Chromatic Dash and chase a one-hundred-percent run across all six stages.
 

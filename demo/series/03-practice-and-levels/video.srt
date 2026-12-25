@@ -1,24 +1,24 @@
 1
-00:00:02,879 --> 00:00:13,599
+00:00:02,784 --> 00:00:13,504
 Chromatic Dash features six hand-crafted stages — from Easy Stereo Prism all the way to Demon-tier Spectrum Finale — each with its own biome palette and rhythm patterns.
 
 2
-00:00:14,299 --> 00:00:25,099
+00:00:14,619 --> 00:00:25,419
 Pick any stage directly from the level selector, like Level Five, Polychrome Core, and click Practice in the top bar to drill tricky sections without restarting from zero percent.
 
 3
-00:00:25,795 --> 00:00:35,715
+00:00:26,574 --> 00:00:36,494
 In Practice Mode, checkpoints drop automatically every few seconds, or you can press Z at any moment to place a glowing emerald checkpoint ring right where you stand.
 
 4
-00:00:36,892 --> 00:00:46,252
+00:00:37,645 --> 00:00:47,005
 Now if you clip a hazard, you respawn straight back at your saved checkpoint with your progress preserved — and pressing X pops the last checkpoint if you ever want to back up.
 
 5
-00:00:47,871 --> 00:00:58,111
+00:00:48,042 --> 00:00:58,282
 Once you master the rhythm, turn Practice Off and cross the finish beam to trigger the Level Complete celebration, recording your official one-hundred-percent clear and Prism Coins.
 
 6
-00:00:59,175 --> 00:01:10,135
+00:00:59,440 --> 00:01:10,400
 Practice checkpoints and linkable URL settings make learning every stage effortless. Next, we will explore ThemeCAD perceptual palettes and the live Tartlet adaptive synth.
 

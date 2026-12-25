@@ -3,7 +3,7 @@
   "slug": "01-core-rhythm-platforming",
   "title": "Episode 1 — One-Button Rhythm Platforming",
   "projectName": "Chromatic Dash",
-  "generatedAt": "2026-12-17T13:30:19.503Z",
+  "generatedAt": "2026-12-25T14:12:29.919Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 70.44,
+    "durationSec": 72.36,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -58,7 +58,7 @@
           "alt": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls."
         }
       ],
-      "durationMs": 69162
+      "durationMs": 71066
     }
   ]
 }
